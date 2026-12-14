@@ -1,0 +1,87 @@
+/* Le Cours · midnight enamel, warm brass and amber light */
+:root{--midnight:#0b1324;--enamel:linear-gradient(145deg,#23334b,#141e32 56%,#101728);--bronze:#96734a;--rim:inset 0 1px #fff4bc36,inset 0 -2px #03081680,0 4px 12px #04071369;--gilt:linear-gradient(#fff1bd,#ffcf76 40%,#e8a24b 93%,#aa6231)}
+body {background:var(--midnight);color:#fff4e3;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+#view-title {background:#0a1123;align-items:end;justify-items:center;padding-bottom:max(1.6rem,env(safe-area-inset-bottom))}
+#view-title .title-art {width:100%;height:84%;object-position:50% 25%}
+#view-title::before {background:linear-gradient(0deg,#081122 9%,#0e1528fa 20%,#160f2694 38%,transparent 63%),radial-gradient(ellipse at 50% 27%,transparent 35%,#100b2477 85%)}
+#view-title::after {inset:.62rem;border:1px solid #f0c78365;box-shadow:inset 0 0 0 3px #130d2233,inset 0 0 0 4px #fdca7022;z-index:1;background:linear-gradient(135deg,#ffd996 0 6px,transparent 6px) left top,linear-gradient(225deg,#ffd996 0 6px,transparent 6px) right top,linear-gradient(45deg,#ffd996 0 6px,transparent 6px) left bottom,linear-gradient(315deg,#ffd996 0 6px,transparent 6px) right bottom;background-repeat:no-repeat;background-size:22px 22px}
+#view-title .title-logo {height:clamp(118px,23.5dvh,265px);filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 14px #ffc87551)}
+#game-title {font-size:clamp(1.32rem,5.55vw,2.35rem);letter-spacing:-.045em;line-height:1.28;margin:0 0 1rem}
+#game-title span {color:#ffdc9f;font-size:.82em}
+#game-title::after {content:'';display:block;width:75%;height:9px;margin:.6rem auto 0;background:linear-gradient(90deg,transparent,#d5aa69,transparent) center/100% 1px no-repeat,conic-gradient(from 45deg,#ffdc93,#c08a48,#fff1bb,#ffdc93) center/8px 8px no-repeat;clip-path:polygon(0 40%,47% 40%,50% 0,53% 40%,100% 40%,100% 60%,53% 60%,50% 100%,47% 60%,0 60%)}
+#view-title .title-menu {max-width:25rem;gap:.65rem}
+#view-title .title-menu button,.lux-panel .btn-ghost:not(:disabled),dialog .btn-ghost {background:var(--enamel);border-color:#997c54;color:#fff1d4;box-shadow:var(--rim)}
+#view-title .title-menu .title-entry,.lux-panel .btn-gold:not(:disabled),dialog .btn-gold:not(:disabled) {background:var(--gilt);border-color:#ffdf98;color:#341c12;box-shadow:inset 0 0 0 2px #ac642b,inset 0 0 0 3px #ffefbd86,0 3px 0 #5b321e,0 4px 14px #080b18a8;text-shadow:0 1px #ffedbc}
+#view-title .title-menu .title-entry {font-size:1.13rem;letter-spacing:.035em;position:relative}
+.title-entry::before,.title-entry::after{content:'';position:absolute;top:42%;width:.47rem;height:.47rem;background:#713f28;transform:rotate(45deg);box-shadow:0 0 0 2px #ffdf97,0 0 0 3px #ae692e}
+.title-entry::before{left:7%}.title-entry::after{right:7%}
+#view-title .title-entry svg{display:none}
+@media(max-height:700px){#view-title .title-logo{height:19dvh}#game-title{margin-bottom:.55rem}#view-title .title-menu{gap:.4rem}}
+#view-lobby:not(.hidden){background:#151526 url('../img/lecours/hearth-v78.webp') center center/cover no-repeat}
+#view-lobby::before,#view-lobby[data-daylight=night]::before{background:linear-gradient(#05091af0,transparent 29%,transparent 65%,#0a0d1ad4 94%),radial-gradient(ellipse at 50% 50%,transparent 29%,#090e2085 98%)}
+.lobby-hud,#lobby-speech,.lobby-heading {background:linear-gradient(110deg,#11192aef,#241c30e8);box-shadow:var(--rim);border-color:#bd915c}
+.lobby-hud img,.lobby-visitor {border-radius:50%;border:1px solid #ffdc94;box-shadow:0 0 0 2px #4d2a18,0 1px 6px #05071a}
+.lobby-heading {border-left:2px solid #eec984}
+.lobby-medal .lobby-medal-label,#lobby-spirit .lobby-actor-label{background:linear-gradient(90deg,transparent,#0e1126ee 14% 86%,transparent);color:#fff2d5;text-shadow:0 1px 3px #000,0 0 4px #241222;padding:.12rem .32rem;font-size:.78rem}
+#lobby-chef::before {background:radial-gradient(ellipse,#060815d9,transparent 69%);height:5%;width:88%;left:6%}
+#lobby-spirit .familiar {display:block;position:relative;align-self:end;width:100%;aspect-ratio:1;max-height:100%;background-size:300% 200%;pointer-events:none}
+.familiar.loaded img {visibility:hidden}
+#app-header:not(.hidden) {background:linear-gradient(#1d293f,#0c1221 90%);border-top:1px solid #b59861;box-shadow:0 -4px 18px #03081d66}
+#app-header .main-hub-nav button[aria-current=page] {background:linear-gradient(#76513480,#97683424);border-color:#aa854e80;color:#ffe3a8;box-shadow:inset 0 2px #ffda88,inset 0 5px 14px #e59a3638}
+#app-header .lobby-image-slot {filter:drop-shadow(0 1px 3px #070916)}
+#view-map #map-course-toolbar {background:linear-gradient(125deg,#141f36ef,#090f20f2)!important;border-color:#e7c286a6!important}
+#map-scene #map-quest-ribbon,#map-stage-panel #map-stage-card,#view-royal #royal-dialogue {background:linear-gradient(120deg,#121c31fa,#18243bf2);border-color:#c09a67;box-shadow:var(--rim)}
+#view-map .map-illustration {filter:saturate(1.13) contrast(1.05)}
+#view-map .map-pin.is-frontier .map-emblem {box-shadow:0 0 0 2px #8a4d22,0 0 0 4px #fee0a0,0 0 22px #ffcb61}
+#view-study,#view-spirits,#view-dex,#view-cooking,#battle-ui {background:radial-gradient(ellipse at 20% 0,#233351,transparent 65%),#0c1423}
+#view-spirits .tool-panel,body dialog.lux-panel,.stage-result-panel.lux-panel,#modal-ending .ending-panel,#view-royal article.lux-panel,#modal-kanji .lux-panel {background:linear-gradient(155deg,#212e44,#111b30 52%,#0d1424);border-color:#ad8a54;box-shadow:var(--rim)}
+#view-spirits .lux-card:not(.is-wrong),#study-cards .study-kanji,#dex-grid .dex-kanji:not(.is-wrong),#view-spirits .tool-entry,#view-spirits .tool-achievement {background:linear-gradient(145deg,#28384f,#152239 75%);border-color:#786947;box-shadow:var(--rim)}
+#view-spirits .spirit-card:has(button.bg-active),#view-spirits .tool-subtabs button[aria-pressed=true]{background:var(--gilt);color:#301b0f;border-color:#ffe1a3}
+#view-spirits .tool-entry-art {background:radial-gradient(#665040,#151b2f);box-shadow:inset 0 0 0 1px #bd9252a6}
+#cook-controls,#cook-tray,#view-battle #battle-cmd-box,#view-battle #battle-hud {background:linear-gradient(140deg,#1b293f,#111b2b);border-color:#88744e}
+#cook-pot-wrap[data-course-action] .cook-kitchen-backdrop {filter:brightness(.84) saturate(.93);object-position:center 60%;image-rendering:auto}
+#cook-pot-wrap,#cook-progress-track,#view-royal #royal-service-scene {border-color:#b58a54}
+#battle-question[data-mode],#cook-quiz-panel #cook-question-box,#view-royal #royal-question-box,.quick-quiz-question {background:linear-gradient(105deg,#253750,#172438);border:1px solid #9d8255;border-left:3px solid #ffd282;box-shadow:inset 0 0 0 3px #0f192948}
+:is(#battle-choices,#royal-choices,#cook-choices,#review-choices) .quiz-option:not([data-answer-state],[data-result]) {background:linear-gradient(170deg,#344b64,#22344c 56%,#1a293e);border:1px solid #70849c;box-shadow:inset 0 1px #9db4c74a,inset 0 -3px #0a142680;color:#fff8e9}
+:is(#battle-choices,#royal-choices,#cook-choices,#review-choices) .answer-number {background:#101c30;color:#ffdc95;border-color:#b49561}
+#result-plating {position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#533547,#10192b 70%)}
+#result-plating #result-plating-image {background:none;filter:drop-shadow(0 6px 9px #060512)}
+#royal-service-scene .royal-scene-king {object-position:50% 25%}
+#view-royal #royal-service-scene {height:clamp(160px,48vw,310px);max-height:34dvh}
+#royal-service-scene::before {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 10%,#fff1cb2b 15%,transparent 24% 76%,#ffe4a529 83%,transparent 92%);mix-blend-mode:screen}
+.light-dust {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#view-lobby>.light-dust{z-index:-1;width:100%}
+#view-title .light-dust {bottom:16%}
+#result-plating .light-dust {bottom:38%}
+.light-dust i {position:absolute;width:2px;height:2px;background:#ffecaf;box-shadow:0 0 5px 1px #ffb746be;opacity:.65;border-radius:50%}
+.light-dust i:nth-child(3n){background:#fff9ec;width:5px;height:7px;clip-path:polygon(50% 0,64% 40%,100% 50%,64% 60%,50% 100%,36% 60%,0 50%,36% 40%)}
+@media(prefers-reduced-motion:no-preference){
+  .light-dust i {animation:drift78 6s infinite ease-in-out both}
+  #lobby-spirit .familiar.loaded {animation:sheet78 var(--period) steps(1,end) infinite,lobby-spirit-drift 3s ease-in-out infinite}
+  #view-title .title-logo{animation:crest78 .74s ease-out both}
+  #royal-service-scene.is-offering .light-dust i {animation-duration:1s!important}
+  @keyframes crest78 {from{opacity:0;transform:translateY(12px) scale(.96)}}
+  @keyframes drift78 {0%{transform:translate(-4px,35px);opacity:0}40%{opacity:.94}100%{transform:translate(14px,-58px);opacity:0}}
+  @keyframes sheet78 {0%{background-position:0 0}16.667%{background-position:50% 0}33.333%{background-position:100% 0}50%{background-position:0 100%}66.667%{background-position:50% 100%}83.333%{background-position:100% 100%}}
+}
+@media(prefers-reduced-motion:reduce){.familiar.loaded img{visibility:visible}.familiar.loaded{background-image:none!important}.light-dust{display:none}}
+#lobby-spirit .familiar {background-repeat:no-repeat;transform-origin:center bottom;scale:1.16}
+@media (max-aspect-ratio: 1/2) {
+  #view-battle #battle-arena::before {
+    inset:0;filter:none;opacity:1;
+    background:linear-gradient(#060b1be8,#14193170 38%,#0d1422),var(--battle-scene-image) center 20% / cover no-repeat,#141b32;
+  }
+  #battle-arena #battle-stage-canvas {mask-image:linear-gradient(transparent max(0px,100% - 45vw),black max(0px,100% - 36vw))}
+}
+.debug-evolution{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#spirits-grid .debug-evolution button{min-width:0;min-height:42px;border:1px solid #967b50;border-radius:7px;background:#141c2d;color:#ffedcd;font-size:13px;padding:4px}
+#spirits-grid .debug-evolution button[aria-pressed=true]{background:var(--gilt);color:#301b0f;font-weight:800}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+#lobby-spirit:not([data-rank="0"]) .familiar {scale:1;display:grid;place-items:center}
+#lobby-spirit .familiar img {object-fit:contain;filter:none}
+#map-spirit.evolved {background-size:contain;background-position:center;image-rendering:auto;animation:none}
+#battle-arena .michelin-flare,#battle-arena .royal-fever-glow,.evolution-art::before {display:none}
+#spirit-evolution[open] .evolution-art img {animation:none;width:172px;height:172px}
+#spirits-grid .spirit-tile {width:clamp(64px,19vw,84px);height:auto;aspect-ratio:1}
+@media(prefers-reduced-motion:no-preference){#map-spirit.evolved{animation:lobby-spirit-drift 3s ease-in-out infinite}}
