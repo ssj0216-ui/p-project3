@@ -15,6 +15,20 @@ iframe {display:block;position:absolute;left:50%;top:50%;border:0;background:#0a
 <body>
 <iframe id="stage" title="이세계 미슐랭 한자 풀코스" allow="autoplay; clipboard-write"></iframe>
 <script>
+const __touch = navigator.maxTouchPoints > 0;
+const __frame = new URLSearchParams(location.search).has('frame');
+if (__touch && !__frame) {
+  location.replace('game.html?v=89' + (location.search || ''));
+}
+function primeHostSpeech() {
+  const synth = window.speechSynthesis;
+  if (!synth) return;
+  synth.getVoices();
+  if (synth.paused) synth.resume();
+}
+['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+  document.addEventListener(ev, primeHostSpeech, { passive: true, capture: true, once: true });
+});
 const stage=document.getElementById('stage');
 const display=screen.orientation;
 const touch=navigator.maxTouchPoints>0;
@@ -50,7 +64,7 @@ stage.onload=()=>{
   lockPortrait();
   try{stage.contentWindow.addEventListener('pointerdown',lockPortrait,{once:true});}catch{}
 };
-stage.src='game.html?v=80';
+stage.src='game.html?v=89';
 addEventListener('resize',sizeStage);
 window.visualViewport?.addEventListener('resize',sizeStage);
 window.visualViewport?.addEventListener('scroll',sizeStage);

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="assets/ui/game.css" />
   <script defer src="assets/ui/lucide.min.js"></script>
   <script defer src="assets/data/kanji-strokes.js?v=workbook-2"></script>
+  <script defer src="assets/data/kanji-study-speech.js?v=excel-kunon"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
@@ -191,6 +192,91 @@
     }
     .cutin-band { animation: cutinSlideIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .cutin-portrait { animation: cutinZoom 0.9s ease-out forwards; }
+    @keyframes skillReadyBackdrop {
+      0% { opacity: 0; }
+      12% { opacity: 1; }
+      78% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    @keyframes skillReadyPanel {
+      0% { opacity: 0; transform: scale(0.55) rotate(-6deg); filter: blur(6px); }
+      14% { opacity: 1; transform: scale(1.07) rotate(1.5deg); filter: blur(0); }
+      22% { transform: scale(1) rotate(0deg); }
+      72% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+    @keyframes skillReadyPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 145, 40, 0.55), 0 0 42px rgba(255, 115, 20, 0.75); }
+      50% { box-shadow: 0 0 0 14px rgba(255, 145, 40, 0), 0 0 64px rgba(255, 200, 80, 0.95); }
+    }
+    @keyframes skillReadyShine {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+    #cutin-skill-ready {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(.75rem, env(safe-area-inset-top)) max(.5rem, env(safe-area-inset-right))
+        max(.75rem, env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-left));
+    }
+    #cutin-skill-ready.hidden { display: none !important; }
+    #cutin-skill-ready .skill-ready-backdrop {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 45%, rgba(255, 95, 25, 0.35), transparent 58%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.88));
+      animation: skillReadyBackdrop 2.35s ease-out forwards;
+    }
+    #cutin-skill-ready .skill-ready-panel {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 22rem);
+      animation: skillReadyPanel 2.35s cubic-bezier(0.16, 1, 0.32, 1) forwards;
+    }
+    @media (orientation: portrait) {
+      #cutin-skill-ready { align-items: center; padding-bottom: min(38dvh, 16rem); }
+    }
+    #cutin-skill-ready .skill-ready-seal {
+      position: relative; overflow: hidden;
+      border: 3px solid #fef08a;
+      border-radius: 1rem;
+      padding: 1.15rem 1.25rem 1rem;
+      text-align: center;
+      background: linear-gradient(145deg, #7c2d12 0%, #ea580c 42%, #991b1b 100%);
+      animation: skillReadyPulse 1.1s ease-in-out 2;
+    }
+    #cutin-skill-ready .skill-ready-seal::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
+      animation: skillReadyShine 0.85s ease-out 0.2s forwards;
+      pointer-events: none;
+    }
+    #cutin-skill-ready .skill-ready-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 3rem; height: 3rem; margin-bottom: 0.35rem;
+      border-radius: 999px;
+      background: rgba(254, 240, 138, 0.2);
+      border: 2px solid rgba(254, 240, 138, 0.85);
+      color: #fde68a;
+      filter: drop-shadow(0 0 10px rgba(255, 180, 60, 0.9));
+    }
+    #cutin-skill-ready .skill-ready-icon svg { width: 1.65rem; height: 1.65rem; }
+    #cutin-skill-ready .skill-ready-tag {
+      display: block; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.34em;
+      color: #fef9c3; margin-bottom: 0.2rem;
+    }
+    #cutin-skill-ready .skill-ready-title {
+      display: block; font-family: var(--font-serif-kr, 'Noto Serif KR', serif);
+      font-size: clamp(1.45rem, 5.5vw, 1.85rem); font-weight: 900; line-height: 1.15;
+      color: #fff; margin: 0 0 0.35rem;
+    }
+    #cutin-skill-ready .skill-ready-sub {
+      margin: 0; font-size: 0.78rem; font-weight: 600; color: #fde68a;
+    }
     .hazard-stripe {
       background-image: repeating-linear-gradient(-45deg, rgba(254,240,138,0.28) 0 14px, transparent 14px 28px);
       background-size: 56px 56px;
@@ -1654,7 +1740,7 @@
     @media (max-width: 395px) {
     }
 </style>
-  <link rel="stylesheet" href="assets/ui/game-chrome.css?v=68">
+  <link rel="stylesheet" href="assets/ui/game-chrome.css?v=69">
   <link rel="stylesheet" href="assets/ui/lecours.css?v=80">
   <link rel="stylesheet" href="assets/ui/remaster.css?v=80">
 </head>
@@ -1940,7 +2026,6 @@
             <button id="btn-item-freeze" type="button" class="battle-slot" title="황금 모래시계" aria-label="황금 모래시계"><img class="slot-art" src="assets/img/items/freeze.webp" alt=""><span>시간 정지</span><span id="cnt-item-freeze" class="slot-count">0</span></button>
             <button id="btn-battle-supplies" type="button" class="battle-slot" aria-haspopup="dialog" aria-label="전투 가방"><img class="slot-art" src="assets/img/world-kitchen/pocket.webp" alt=""><span>가방</span><span id="battle-bag-count" class="slot-count">0</span></button>
             <span id="meal-action-slot" hidden><button id="battle-meal" type="button" class="battle-slot" hidden><img class="slot-art" alt=""><span>요리</span></button></span>
-            <button id="btn-show-hint" type="button" class="battle-slot" aria-label="힌트"><i data-lucide="lightbulb" class="slot-art" aria-hidden="true"></i><span>힌트</span></button>
           </div>
           <div id="battle-question" class="game-question">
             <div class="game-question-top">
@@ -2400,6 +2485,11 @@
         </div>
         <button id="btn-mk-close" type="button" class="btn-ghost px-2.5 py-1.5 rounded-lg text-xs">닫기</button>
       </div>
+      <div class="kanji-tts-actions grid grid-cols-3 gap-2">
+        <button id="btn-mk-tts-kun" type="button" class="btn-gold py-2 rounded-lg text-xs">훈독</button>
+        <button id="btn-mk-tts-on" type="button" class="btn-gold py-2 rounded-lg text-xs">음독</button>
+        <button id="btn-mk-tts-word" type="button" class="btn-gold py-2 rounded-lg text-xs">단어</button>
+      </div>
       <section id="mk-mastery" aria-labelledby="mk-mastery-label">
         <strong id="mk-mastery-label">마스터 별점</strong>
         <span id="mk-mastery-stars"></span>
@@ -2433,7 +2523,6 @@
           <div id="mk-sentences"></div>
         </section>
       </div>
-      <button id="btn-mk-tts" type="button" class="btn-gold w-full py-2 rounded-lg text-xs">단어 발음 듣기</button>
     </div>
   </div>
 
@@ -2512,9 +2601,6 @@
     <div class="journal-options"><label><input id="pref-kana" type="checkbox"> 학습 카드·도감에 히라가나 표시</label><label><input id="pref-time" type="checkbox"> 일반 전투 제한 시간 +6초</label></div>
     <section id="settings-game-controls" aria-labelledby="settings-game-title" hidden>
       <h3 id="settings-game-title">게임 진행</h3>
-      <button id="btn-debug-unlock" type="button" class="btn-ghost" hidden aria-pressed="false" aria-describedby="debug-state-description"><i data-lucide="flask-conical" aria-hidden="true"></i><span>디버그 전체해금</span><strong>OFF</strong></button>
-      <p id="debug-state-description" role="status" hidden></p>
-      <button id="btn-debug-ending" type="button" class="btn-ghost" hidden>엔딩 미리 보기</button>
       <details id="save-transfer"><summary>저장 코드 백업 · 복원</summary><p>완료한 스테이지와 성장·학습 기록을 옮깁니다. 진행 중 스테이지는 처음부터 시작해요. 복원하면 현재 기록을 교체합니다.</p><textarea id="save-code" aria-label="저장 코드" spellcheck="false"></textarea><div><button type="button" class="btn-ghost" id="save-copy">저장 코드 복사</button> <button type="button" class="btn-ghost" id="save-import">코드 불러오기</button></div><p id="transfer-status" role="status"></p></details>
       <button id="btn-reset-open" type="button" class="btn-ghost">진행 초기화</button>
     </section>
@@ -2616,6 +2702,19 @@
       <div class="hazard-stripe absolute inset-x-0 bottom-0 h-3"></div>
       <div class="text-xs sm:text-sm font-black tracking-[0.35em] uppercase text-[#fde047] text-outline-heavy">보스 등장</div>
       <div id="cutin-boss-name" class="font-serif-kr text-3xl sm:text-5xl font-black text-white mt-1 tracking-wide text-outline-heavy">사골 골렘</div>
+    </div>
+  </div>
+
+  <!-- Ultimate gauge ready notification (once per full charge) -->
+  <div id="cutin-skill-ready" class="hidden overflow-hidden" aria-live="assertive" role="alert">
+    <div class="skill-ready-backdrop" aria-hidden="true"></div>
+    <div class="skill-ready-panel">
+      <div class="skill-ready-seal text-outline-heavy">
+        <span class="skill-ready-icon"><i data-lucide="flame" aria-hidden="true"></i></span>
+        <span class="skill-ready-tag">ULTIMATE READY</span>
+        <strong class="skill-ready-title">필살기 사용 가능!</strong>
+        <p class="skill-ready-sub">화염룡 필살기 · 상단 버튼으로 발동</p>
+      </div>
     </div>
   </div>
 
@@ -2945,7 +3044,7 @@ const EX_SENTENCES = {
   "森": [{"t":"훈독","rd":"もり","s":"森の中を散歩しました。","y":"もりの なかを さんぽしました。","m":"숲속을 산책했습니다.","p":true,"word":"森","reading":"もり"}],
   "村": [{"t":"훈독","rd":"むら","s":"祖母は小さい村に住んでいます。","y":"そぼは ちいさい むらに すんでいます。","m":"할머니는 작은 마을에 사십니다.","p":true,"word":"村","reading":"むら"}],
   "橋": [{"t":"훈독","rd":"はし","s":"この橋を渡ると駅です。","y":"この はしを わたると えきです。","m":"이 다리를 건너면 역입니다.","p":true,"word":"橋","reading":"はし"}],
-  "根": [{"t":"훈독","rd":"ね","s":"根から悪人ではないです。","y":"ねから あくにんでは ないです。","m":"천성이 나쁜 사람은 아니에요.","p":true,"word":"根","reading":"ね"}],
+  "根": [{"t":"훈독","rd":"ね","s":"根っから悪人ではないです。","y":"ねっから あくにんでは ないです。","m":"천성이 나쁜 사람은 아니에요.","p":true,"word":"根っから","reading":"ねっから"}],
   "植": [{"t":"음독","rd":"ショク","s":"部屋に植物を置いています。","y":"へやに しょくぶつを おいています。","m":"방에 식물을 두고 있습니다.","p":true,"word":"植物","reading":"しょくぶつ"}],
   "柱": [{"t":"훈독","rd":"はしら","s":"この家の柱は太いです。","y":"この いえの はしらは ふといです。","m":"이 집 기둥은 굵습니다.","p":true,"word":"柱","reading":"はしら"}],
   "板": [{"t":"음독","rd":"バン・ハン","s":"先生が黒板に字を書きます。","y":"せんせいが こくばんに じを かきます。","m":"선생님이 칠판에 글씨를 씁니다.","p":true,"word":"黒板","reading":"こくばん"}],
@@ -3022,7 +3121,7 @@ const EX_SENTENCES = {
   "寝": [{"t":"훈독","rd":"ね-る","s":"毎晩十一時に寝ます。","y":"まいばん じゅういちじに ねます。","m":"매일 밤 11시에 잡니다.","p":true,"word":"寝ます","reading":"ねます"}],
   "買": [{"t":"훈독","rd":"か-う","s":"コンビニで水を買いました。","y":"コンビニで みずを かいました。","m":"편의점에서 물을 샀어요.","p":true,"word":"買いました","reading":"かいました"}],
   "負": [{"t":"훈독","rd":"まける・おう","s":"昨日の試合に負けました。","y":"きのうの しあいに まけました。","m":"어제 시합에서 졌어요.","p":true,"word":"負けました","reading":"まけました"}],
-  "費": [{"t":"음독","rd":"ヒ","s":"時間を無駄に消費しました。","y":"じかんをむだにしょうひしました。","m":"시간을 헛되이 썼어요.","p":true,"word":"消費","reading":"しょうひ"}],
+  "費": [{"t":"음독","rd":"ヒ","s":"運動するとカロリーを消費します。","y":"うんどうすると カロリーを しょうひします。","m":"운동하면 칼로리를 소비해요.","p":true,"word":"消費","reading":"しょうひ"}],
   "賞": [{"t":"음독","rd":"ショウ","s":"作文コンテストで賞をもらいました。","y":"さくぶん コンテストで しょうを もらいました。","m":"작문 대회에서 상을 받았습니다.","p":true,"word":"賞","reading":"しょう"}],
   "貯": [{"t":"음독","rd":"チョ","s":"毎月少しずつ貯金しています。","y":"まいつき すこしずつ ちょきんしています。","m":"매달 조금씩 저금하고 있어요.","p":true,"word":"貯金","reading":"ちょきん"}],
   "貨": [{"t":"음독","rd":"カ","s":"日本の通貨は円です。","y":"にほんの つうかは えんです。","m":"일본의 통화는 엔입니다.","p":true,"word":"通貨","reading":"つうか"}],
@@ -3377,18 +3476,302 @@ const BGMPlayer = (() => {
   return { play, setVolume, duck, preload: key => { if (volume) getAudio(key); } };
 })();
 
-function speakJP(text) {
+let japaneseTtsPrimed = false;
+function getSpeechSynth() {
+  if (window.speechSynthesis) return window.speechSynthesis;
   try {
-    if (!window.speechSynthesis || state.audio.muted || !state.audio.voice || !text) return false;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ja-JP'; u.rate = 0.9; u.volume = state.audio.voice / 100;
-    BGMPlayer.duck(true, 3200);
-    u.onend = () => BGMPlayer.duck(false);
-    u.onerror = () => BGMPlayer.duck(false);
-    window.speechSynthesis.speak(u);
-    return true;
-  } catch { return false; }
+    if (window.top !== window && window.top.speechSynthesis) return window.top.speechSynthesis;
+  } catch { /* cross-origin */ }
+  return null;
+}
+function japaneseVoiceFor(synth) {
+  if (!synth) return null;
+  let voices = [];
+  try { voices = synth.getVoices(); } catch { return null; }
+  if (!voices.length) return null;
+  const ja = voices.filter(v => /^ja/i.test(v.lang));
+  return ja.find(v => v.localService) || ja.find(v => /Japan|Japanese|ja-JP|Kyoko|Haruka|Nanami/i.test(v.name))
+    || ja[0] || null;
+}
+function refreshJapaneseVoice() { return japaneseVoiceFor(getSpeechSynth()); }
+function voiceSpeechLevel() {
+  const raw = Number(state?.audio?.voice);
+  const level = Number.isFinite(raw) ? raw : 100;
+  return Math.max(0, Math.min(100, level));
+}
+function prepareJapaneseTtsLine(text) {
+  let line = compactJapaneseSpeech(text);
+  if (!line) return '';
+  if (/[\u4e00-\u9fff]/.test(line)) {
+    const kana = line.replace(/[\u4e00-\u9fff]/g, '');
+    if (kana.length >= 1) line = kana;
+  }
+  if (!/[\u3040-\u309f\u30a0-\u30ff\u3400-\u9fff]/u.test(line) && !/[a-zA-Z]/.test(line)) return '';
+  return line.slice(0, 180);
+}
+function canPlayJapaneseSpeech(text) {
+  if (state?.audio?.muted) return false;
+  if (voiceSpeechLevel() <= 0) return false;
+  return !!prepareJapaneseTtsLine(text);
+}
+function primeJapaneseTTS() {
+  getGameAudioContext();
+  const synth = getSpeechSynth();
+  if (!synth) return;
+  if (!japaneseTtsPrimed) {
+    japaneseTtsPrimed = true;
+    synth.addEventListener('voiceschanged', refreshJapaneseVoice, { passive: true });
+  }
+  try { synth.getVoices(); } catch { /* ignore */ }
+  if (synth.paused) synth.resume();
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => {
+  window.addEventListener(ev, primeJapaneseTTS, { passive: true, capture: true });
+});
+
+function compactJapaneseSpeech(text) {
+  return String(text || '').normalize('NFKC').replace(/[\s\u3000、。！？・「」『』（）()【】\[\]]/g, '');
+}
+
+function speechFromRd(rd) {
+  if (!rd) return '';
+  const chunk = String(rd).split('・')[0].replace(/-/g, '').trim();
+  return compactJapaneseSpeech(chunk);
+}
+function primarySentenceFor(kanji) {
+  return EX_SENTENCES[kanji?.k]?.find(entry => entry.p) || EX_SENTENCES[kanji?.k]?.[0] || null;
+}
+function kanjiDictReadingSpeech(kanji, readingType) {
+  if (!kanji) return '';
+  const list = EX_SENTENCES[kanji.k] || [];
+  const typed = list.find(entry => entry.t === readingType);
+  if (typed?.rd) return speechFromRd(typed.rd);
+  const [kun = '', on = ''] = String(kanji.rd || '').split('/').map(part => part.trim());
+  if (readingType === '음독') return speechFromRd(on);
+  return speechFromRd(kun);
+}
+function sheetReadings(kanji) {
+  return (typeof KANJI_READINGS !== 'undefined' && kanji?.k && KANJI_READINGS[kanji.k]) || null;
+}
+function pickReadingLine(text) {
+  if (!text) return '';
+  return prepareJapaneseTtsLine(String(text).split('・')[0].split('·')[0]);
+}
+function kanjiKunTts(kanji) {
+  const sheet = sheetReadings(kanji);
+  if (sheet?.kun) return pickReadingLine(sheet.kun);
+  return pickReadingLine(kanjiDictReadingSpeech(kanji, '훈독'));
+}
+function kanjiOnTts(kanji) {
+  const sheet = sheetReadings(kanji);
+  if (sheet?.on) return pickReadingLine(sheet.on);
+  return pickReadingLine(kanjiDictReadingSpeech(kanji, '음독'));
+}
+function kanjiWordTts(kanji) {
+  if (!kanji) return '';
+  return pickReadingLine(exampleWordFor(kanji).reading);
+}
+function studyListSpeechText(kanji) {
+  const sheet = sheetReadings(kanji);
+  if (sheet) {
+    const primary = sheet.primary === 'on' ? sheet.on : sheet.kun;
+    return pickReadingLine(primary || sheet.kun || sheet.on);
+  }
+  if (typeof KANJI_STUDY_SPEECH !== 'undefined' && kanji?.k && KANJI_STUDY_SPEECH[kanji.k]) {
+    return pickReadingLine(KANJI_STUDY_SPEECH[kanji.k]);
+  }
+  return pickReadingLine(kanjiDictReadingSpeech(kanji, '훈독') || kanjiDictReadingSpeech(kanji, '음독'));
+}
+function toastTtsFail() {
+  showToast('발음을 재생하지 못했어요. 인터넷 연결과 음소거·발음 음량을 확인해 주세요.');
+}
+function playKanjiTts(line) {
+  if (!line) {
+    showToast('이 한자에는 재생할 읽기가 없어요.');
+    return;
+  }
+  void speakJP(line).then(ok => { if (!ok) toastTtsFail(); });
+}
+function ttsCorrectReading(question) {
+  const label = question?.choices?.find(choice => choice.correct)?.label;
+  return label ? compactJapaneseSpeech(label) : '';
+}
+
+function fullSentenceReadingForQuestion(question) {
+  if (!question) return '';
+  const kanji = question.kanji;
+  const ttsKey = String(question.ttsText || '').normalize('NFKC');
+  if (!ttsKey) return '';
+  const main = String(question.mainText || '');
+  const sentenceModes = new Set([3, 4, 'sent_blank', 'sent_reading']);
+  const looksSentence = ttsKey.includes('。') || main.includes('【') || /［\s*？\s*］/.test(main);
+  const wantsSentence = sentenceModes.has(question.mode) || question.skill === 'context'
+    || /예문|문맥/.test(String(question.kind || question.pill || ''));
+  if (!wantsSentence && !looksSentence) return '';
+
+  if (kanji) {
+    const sent = EX_SENTENCES[kanji.k]?.find(entry =>
+      entry.s === question.ttsText || entry.s === ttsKey);
+    if (sent?.y) return compactJapaneseSpeech(sent.y);
+  }
+  const answerLine = question.answerReading ? compactJapaneseSpeech(question.answerReading) : '';
+  if (answerLine && (wantsSentence || looksSentence) && (ttsKey.includes('。') || answerLine.length > 14)) {
+    return answerLine;
+  }
+  for (const menu of ROYAL_MENU_LINES) {
+    for (const line of menu.lines) {
+      if (line[4] === question.ttsText || line[4] === ttsKey) {
+        return compactJapaneseSpeech(line[6]);
+      }
+    }
+  }
+  return '';
+}
+
+function ttsTextForQuestion(question) {
+  if (!question) return '';
+  const sentenceSpeech = fullSentenceReadingForQuestion(question);
+  if (sentenceSpeech) return sentenceSpeech;
+  const kanji = question.kanji;
+  const mode = question.mode;
+  const fromExample = () => {
+    if (!kanji) return '';
+    const ex = exampleWordFor(kanji);
+    if (ex.reading) return compactJapaneseSpeech(ex.reading);
+    const primary = primarySentenceFor(kanji);
+    return compactJapaneseSpeech(primary?.reading || primary?.y || '');
+  };
+  if (mode === 0 || mode === 1) {
+    return kanjiDictReadingSpeech(kanji, '훈독') || kanjiDictReadingSpeech(kanji, '음독') || fromExample();
+  }
+  if (mode === 2 && kanji) {
+    return kanjiDictReadingSpeech(kanji, '훈독') || speechFromRd(kanji.rd?.split('/')[0]);
+  }
+  if (mode === 'blank' && kanji) {
+    return compactJapaneseSpeech(question.answerReading || exampleWordFor(kanji).reading);
+  }
+  if (mode === 'reading') {
+    return ttsCorrectReading(question) || fromExample();
+  }
+  if (mode === 5 && kanji) {
+    return compactJapaneseSpeech(question.mainText || exampleWordFor(kanji).reading);
+  }
+  if (question.skill === 'meaning' && kanji) {
+    return kanjiDictReadingSpeech(kanji, '훈독') || fromExample();
+  }
+  if (question.answerReading) return compactJapaneseSpeech(question.answerReading);
+  const wordReading = fromExample();
+  if (wordReading) return wordReading;
+  return compactJapaneseSpeech(question.ttsText);
+}
+function ttsLineForQuestion(question) {
+  return prepareJapaneseTtsLine(ttsTextForQuestion(question) || question?.ttsText || '');
+}
+
+let jpTtsAudio = null;
+let jpTtsObjectUrl = '';
+function stopJpStreamTTS() {
+  if (jpTtsAudio) {
+    jpTtsAudio.pause();
+    jpTtsAudio.removeAttribute('src');
+    jpTtsAudio.load();
+    jpTtsAudio = null;
+  }
+  if (jpTtsObjectUrl) {
+    URL.revokeObjectURL(jpTtsObjectUrl);
+    jpTtsObjectUrl = '';
+  }
+}
+function speakJPWebSpeech(line) {
+  const synth = getSpeechSynth();
+  if (!synth) return Promise.resolve(false);
+  return new Promise(resolve => {
+    try {
+      if (synth.paused) synth.resume();
+      if (synth.speaking || synth.pending) synth.cancel();
+      let settled = false;
+      const finish = ok => {
+        if (settled) return;
+        settled = true;
+        if (!ok) BGMPlayer.duck(false);
+        resolve(ok);
+      };
+      const volume = Math.max(0.05, voiceSpeechLevel() / 100);
+      const utter = (withVoice) => {
+        const u = new SpeechSynthesisUtterance(line);
+        u.lang = 'ja-JP';
+        u.rate = 0.92;
+        u.volume = volume;
+        if (withVoice) {
+          const voice = japaneseVoiceFor(synth);
+          if (voice) try { u.voice = voice; } catch { /* ignore */ }
+        }
+        u.onstart = () => finish(true);
+        u.onend = () => BGMPlayer.duck(false);
+        u.onerror = () => {
+          if (withVoice) utter(false);
+          else finish(false);
+        };
+        synth.speak(u);
+      };
+      BGMPlayer.duck(true, 3200);
+      utter(true);
+      setTimeout(() => {
+        if (synth.speaking || synth.pending) finish(true);
+        else finish(false);
+      }, 420);
+    } catch { resolve(false); }
+  });
+}
+function streamTtsUrls(line) {
+  const q = encodeURIComponent(line);
+  return [
+    `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q=${q}`,
+    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q=${q}`
+  ];
+}
+async function speakJPStream(line) {
+  stopJpStreamTTS();
+  getGameAudioContext();
+  const volume = Math.max(0.05, voiceSpeechLevel() / 100);
+  for (const url of streamTtsUrls(line)) {
+    try {
+      const res = await fetch(url, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
+      if (!res.ok) continue;
+      const blob = await res.blob();
+      if (!blob.size) continue;
+      jpTtsObjectUrl = URL.createObjectURL(blob);
+      jpTtsAudio = new Audio(jpTtsObjectUrl);
+      jpTtsAudio.volume = volume;
+      BGMPlayer.duck(true, 5000);
+      jpTtsAudio.onended = () => { BGMPlayer.duck(false); stopJpStreamTTS(); };
+      jpTtsAudio.onerror = () => { BGMPlayer.duck(false); };
+      await jpTtsAudio.play();
+      return true;
+    } catch { /* try next */ }
+  }
+  for (const url of streamTtsUrls(line)) {
+    try {
+      jpTtsAudio = new Audio(url);
+      jpTtsAudio.volume = volume;
+      BGMPlayer.duck(true, 5000);
+      jpTtsAudio.onended = () => BGMPlayer.duck(false);
+      jpTtsAudio.onerror = () => BGMPlayer.duck(false);
+      await jpTtsAudio.play();
+      return true;
+    } catch { /* try next */ }
+  }
+  return false;
+}
+async function speakJP(text) {
+  if (!canPlayJapaneseSpeech(text)) return false;
+  const line = prepareJapaneseTtsLine(text);
+  if (!line) return false;
+  primeJapaneseTTS();
+  getSpeechSynth()?.cancel?.();
+  stopJpStreamTTS();
+  if (await speakJPWebSpeech(line)) return true;
+  return speakJPStream(line);
 }
 
 // ==================== 3. STATE & SEQUENTIAL UNLOCK ====================
@@ -3478,12 +3861,11 @@ function recipeEffects(recipe) {
   ].filter(Boolean).join(' · ') || '보스전 보너스 없음';
 }
 
-function getPreparedRecipe(regionId, includeDebug = false) {
-  const debug = includeDebug && state.debugUnlockAll ? state.debugPreparedRecipes[regionId] : null;
-  const id = debug?.id ?? state.preparedRecipes[regionId];
+function getPreparedRecipe(regionId) {
+  const id = state.preparedRecipes[regionId];
   const recipe = COURSE_RECIPES[regionId].find(entry => entry.id === id);
-  return recipe && { ...recipe, grade: (debug?.grade ?? state.recipeGrades[regionId]) || 'standard',
-    garnishes: Michelin.garnishIds(debug ? debug.garnishes : state.recipeGarnishes?.[regionId]) };
+  return recipe && { ...recipe, grade: state.recipeGrades[regionId] || 'standard',
+    garnishes: Michelin.garnishIds(state.recipeGarnishes?.[regionId]) };
 }
 
 const STORAGE_KEY = 'isekai_michelin_kanji_v2';
@@ -3500,15 +3882,15 @@ const DEFAULT_STATE = {
   items: { potion: 2, fifty: 2, freeze: 1, ember: 0, wafer: 0, pepper: 0 },
   achievements: [], claimedAch: [], selectedTitle: '', showKana: true, verticalExamples: false,
   stats: { ults: 0, maxCombo: 0, practices: 0, bossBreaks: 0, bossKills: 0, upgrades: 0, perfects: 0 },
-  streak: 1, lastPlayDate: '', debugUnlockAll: false, seenBattleGuide: false, seenGameGuide: false, seenEnding: false, royalResult: null,
+  streak: 1, lastPlayDate: '', ultSpCarry: 0, seenBattleGuide: false, seenGameGuide: false, seenEnding: false, royalResult: null,
   mastered: [], clearedStages: [], stageStars: {}, wrongPool: [], seenComic: false, audio: AUDIO_DEFAULTS,
-  pantry: {}, recentIngredients: {}, preparedRecipes: {}, recipeGrades: {}, recipeGarnishes: {}, debugPreparedRecipes: {}, freshness: {}, learning: {}, legacyFamiliar: [], learningVersion: 1,
-  spiritBond: [0, 0, 0, 0, 0, 0], bestDinnerRush: 0, devMode: false, kanjiNotes: {},
+  pantry: {}, recentIngredients: {}, preparedRecipes: {}, recipeGrades: {}, recipeGarnishes: {}, freshness: {}, learning: {}, legacyFamiliar: [], learningVersion: 1,
+  spiritBond: [0, 0, 0, 0, 0, 0], bestDinnerRush: 0, kanjiNotes: {},
   weeklyChallenge: { week: null, best: 0, streak: 0, lastQualified: null }, trialRecords: {},
   discoveredSynergies: [], worldKitchen: WorldKitchen.defaultState(),
   kanjiContentVersion: KANJI_CONTENT_VERSION, checkpoint: null, royalCheckpoint: null, rushCheckpoint: null
 };
-let saveSnapshot = null, unreadableSave = false, saveAccess = 'pending', pendingSave = false, releaseSaveLock;
+let saveSnapshot = null, saveAccess = 'pending', pendingSave = false, releaseSaveLock;
 let state = loadState(true), currentTab = 'title', comicIdx = 0, activeStage = null, battle = null, cooking = null, royalTasting = null, battleTimerInt = null;
 let comicCuts = COMIC_CUTS, endingPreview = false, comicChapter = null;
 
@@ -3527,7 +3909,7 @@ function loadState(trackSnapshot = false, imported) {
       if (Number.isFinite(value)) merged.audio[channel] = Math.round(Math.max(0, Math.min(100, value)));
     }
     delete merged.muted;
-    merged.debugUnlockAll = false;
+    merged.ultSpCarry = Math.min(100, Math.max(0, Number(parsed.ultSpCarry) || 0));
     const checkpoint = parsed.checkpoint;
     merged.checkpoint = checkpoint?.stage && checkpoint.data && ['battle', 'cooking'].includes(checkpoint.type)
       ? checkpoint : null;
@@ -3569,7 +3951,6 @@ function loadState(trackSnapshot = false, imported) {
     }
     merged.trialRecords = Object.fromEntries(REGIONS.filter(({id}) => Number.isFinite(parsed.trialRecords?.[id]) && parsed.trialRecords[id] > 0)
       .map(({id}) => [id, parsed.trialRecords[id]]));
-    merged.devMode = false;
     merged.claimedAch = Array.isArray(parsed.claimedAch) ? parsed.claimedAch : [];
     const inventory = parsed.pantry ?? parsed.valleyPantry ?? {};
     merged.pantry = Object.fromEntries(Object.keys(INGREDIENTS)
@@ -3580,7 +3961,11 @@ function loadState(trackSnapshot = false, imported) {
       const keys = new Set(course.map(([key]) => key));
       return [region, Array.isArray(saved) ? [...new Set(saved.filter(key => keys.has(key)))].slice(0, 4) : []];
     }));
-    merged.worldKitchen = WorldKitchen.normalize(parsed.worldKitchen);
+    try {
+      merged.worldKitchen = WorldKitchen.normalize(parsed.worldKitchen);
+    } catch {
+      merged.worldKitchen = WorldKitchen.defaultState();
+    }
     merged.selectedTitle = typeof parsed.selectedTitle === 'string' ? parsed.selectedTitle : '';
     merged.verticalExamples = parsed.verticalExamples === true;
     merged.showKana = parsed.showKana !== false;
@@ -3589,18 +3974,25 @@ function loadState(trackSnapshot = false, imported) {
       recipes.some(recipe => recipe.id === savedRecipes[regionId]) ? [[regionId, savedRecipes[regionId]]] : []));
     merged.recipeGarnishes = Object.fromEntries(REGIONS.map(region =>
       [region.id, Michelin.garnishIds(parsed.recipeGarnishes?.[region.id])]));
-    merged.debugPreparedRecipes = Object.fromEntries(COURSE_RECIPES.flatMap((recipes, regionId) => {
-      const preview = parsed.debugPreparedRecipes?.[regionId];
-      return recipes.some(recipe => recipe.id === preview?.id) && Object.hasOwn(COOKING_GRADES, preview.grade)
-        ? [[regionId, { id: preview.id, grade: preview.grade, garnishes: Michelin.garnishIds(preview.garnishes) }]] : [];
-    }));
     merged.freshness = Object.fromEntries(REGIONS.filter(region => parsed.freshness?.[region.id] === true).map(region => [region.id, true]));
     delete merged.valleyPantry;
     delete merged.valleyRecipeId;
+    try { ensureActiveSpirit(); } catch {}
     return merged;
   } catch {
     if (imported !== undefined) return null;
-    if (trackSnapshot) unreadableSave = true;
+    if (trackSnapshot) {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          try { JSON.parse(raw); saveSnapshot = raw; }
+          catch {
+            localStorage.removeItem(STORAGE_KEY);
+            saveSnapshot = null;
+          }
+        } else saveSnapshot = null;
+      } catch { saveSnapshot = null; }
+    }
     return base;
   }
 }
@@ -3621,70 +4013,20 @@ function blockStaleSave() {
   if (!dialog.open) dialog.showModal();
 }
 
-// Debug runs on a temporary copy. Keep the real checkpoint and save lock intact.
-let regularState = null;
-function toggleDebugSession() {
-  if (regularState) {
-    state = regularState;
-    regularState = null;
-  } else {
-    const test = JSON.parse(JSON.stringify(state));
-    test.debugStages = REGIONS.map(r => getSpiritStage(r.id));
-    test.evolvedSpirits = test.debugStages.slice();
-    test.debugUnlockAll = test.devMode = test.seenEnding = test.seenComic = true;
-    test.checkpoint = test.royalCheckpoint = test.rushCheckpoint = test.dailyOrder = null;
-    test.debugPreparedRecipes = {};
-    test.clearedStages = REGIONS.flatMap(r => [0,1,2,3].map(i => r.id+'-'+i));
-    test.stageStars = Object.fromEntries(test.clearedStages.map(key => [key,3]));
-    test.mastered = KANJI_DATA.map(k => k.id);
-    test.achievements = ACHIEVEMENTS.map(a => a.id);
-    for(const r of REGIONS) {
-      test.preparedRecipes[r.id] ||= COURSE_RECIPES[r.id][1].id;
-      test.freshness[r.id] = true;
-      const entries=KANJI_DATA.filter(k=>k.r===r.id);
-      if(!test.wrongPool.includes(entries[0].id))test.wrongPool.push(entries[0].id);
-      const review=entries.find(k=>!test.wrongPool.includes(k.id)) || entries[1];
-      test.wrongPool=test.wrongPool.filter(id=>id!==review.id);
-      test.learning[review.id]={level:2,dueAt:0,correct:2,wrong:0};
-    }
-    for(const id of Object.keys(INGREDIENTS))test.pantry[id]=Math.max(99,test.pantry[id]||0);
-    for(const it of [...CONSUMABLES,...BATTLE_SUPPLIES])test.items[it.id]=Math.max(99,test.items[it.id]||0);
-    const world=test.worldKitchen;
-    world.discoveries=[...new Set(FUSION_PUZZLES.map(p=>p.ans))];
-    world.titles=['elf','dragon'];
-    for(const id of world.titles)world.affinity[id]={visits:5,prizes:[3,5]};
-    world.dryClears=3;
-    WorldKitchen.offerAfterClear(world,test.selectedRegion,KANJI_DATA);
-    regularState=state;
-    state=test;
-  }
-  activeStage=battle=cooking=royalTasting=null;
-  document.getElementById('btn-title-start').classList.toggle('hidden',state.seenComic);
-  document.getElementById('btn-title-continue').classList.toggle('hidden',!state.seenComic);
-  if(currentTab==='title')updateHUD();
-  else switchView(['lobby','map','spirits','dex'].includes(currentTab)?currentTab:'lobby');
-  renderDebugControls();
-  KitchenJournal.settings();
-}
 function goldLabel(){
-  return state.debugUnlockAll ? '∞ G' : state.gold.toLocaleString('ko-KR')+' G';
+  return state.gold.toLocaleString('ko-KR')+' G';
 }
 function spendGold(cost){
-  if(state.debugUnlockAll)return true;
   if(state.gold<cost)return false;
   state.gold-=cost;
   return true;
 }
 function saveState() {
-  if (regularState) return;
   if (saveAccess === 'pending') { pendingSave = true; return; }
-  if (saveAccess === 'blocked' || unreadableSave) return;
+  if (saveAccess === 'blocked') return;
   try {
     if (localStorage.getItem(STORAGE_KEY) !== saveSnapshot) { blockStaleSave(); return; }
-    const playerSave = { ...state };
-    delete playerSave.devMode;
-    delete playerSave.debugUnlockAll;
-    const next = JSON.stringify(playerSave);
+    const next = JSON.stringify(state);
     localStorage.setItem(STORAGE_KEY, next);
     saveSnapshot = next;
     pendingSave = false;
@@ -3697,8 +4039,8 @@ function saveState() {
 
 function enableSaving() {
   saveAccess = 'ready';
-  if (unreadableSave) showSaveWarning('기존 기록을 읽을 수 없어 그대로 보관했어요.');
-  else if (pendingSave) saveState();
+  showSaveWarning('');
+  if (pendingSave) saveState();
 }
 
 function claimSaveAccess() {
@@ -3721,7 +4063,7 @@ function initSaveControls() {
   window.addEventListener('storage', event => {
     if (event.key !== STORAGE_KEY && event.key !== null) return;
     try { if (localStorage.getItem(STORAGE_KEY) !== saveSnapshot) blockStaleSave(); }
-    catch { showSaveWarning('진행 기록에 접근할 수 없어요.'); }
+    catch { /* storage unavailable in this context */ }
   });
   window.addEventListener('pagehide', () => {
     persistOpenQuestion();
@@ -3983,10 +4325,9 @@ function updateResumeButtons() {
   const canResumeBanquet = !!getResumableBanquet();
   const canResumeRush = state.seenEnding && !!state.rushCheckpoint;
   const rushLabel = canResumeRush ? '러시 이어 하기'
-    : !state.seenEnding && state.debugUnlockAll ? '러시 체험'
     : state.bestDinnerRush ? `디너 러시 (${state.bestDinnerRush}W)` : '디너 러시';
   const rushButton = document.getElementById('btn-dinner-rush');
-  rushButton.classList.toggle('hidden', !state.seenEnding && !state.debugUnlockAll);
+  rushButton.classList.toggle('hidden', !state.seenEnding);
   rushButton.querySelector('span').textContent = rushLabel;
   const resumeTitle = canResume ? state.checkpoint.stage.title : '';
   for (const id of ['btn-map-resume', 'lobby-resume']) {
@@ -3996,7 +4337,7 @@ function updateResumeButtons() {
     button.setAttribute('aria-label', resumeTitle ? resumeTitle + ' 이어 하기' : '이어 하기');
   }
   const ready = getBanquetReadyCount();
-  const locked = !state.debugUnlockAll && ready < REGIONS.length;
+  const locked = ready < REGIONS.length;
   const banquet = document.getElementById('lobby-royal-tasting');
   banquet.disabled = locked;
   banquet.title = locked ? '여섯 코스의 요리를 완성하고 각 코스 보스를 격파하면 열려요.' : '';
@@ -4065,7 +4406,7 @@ function canResumeStage(checkpoint = state.checkpoint) {
 function resumeStage(checkpoint = state.checkpoint) {
   if (!checkpoint) return;
   if (!canResumeStage(checkpoint)) {
-    showToast('이 스테이지는 잠겨 있어요. 디버그 모드를 켜면 이어 할 수 있어요.');
+    showToast('이 스테이지는 잠겨 있어 이어 할 수 없어요.');
     return;
   }
   const { type, phase, stage, data, kanjiContentVersion } = structuredClone(checkpoint);
@@ -4112,7 +4453,10 @@ function resumeStage(checkpoint = state.checkpoint) {
     battle.qIdx++;
     loadNextCombatQuestion();
   } else if (phase === 'decision') showBossDecision(getActiveTarget());
-  else renderBattleQuestion();
+  else {
+    if (phase === 'question') resetBattleQuestionTimer();
+    renderBattleQuestion();
+  }
 }
 
 function hasEquip(stat) { return EQUIPMENT.some(e => e.stat === stat && state.equipped.includes(e.id)); }
@@ -4168,7 +4512,6 @@ function updateDailyStreak() {
 }
 function getRegionMasteredCount(rid) { return KANJI_DATA.filter(k => k.r === rid && state.mastered.includes(k.id)).length; }
 function getSpiritStage(rid) {
-  if (state.debugUnlockAll && state.debugStages) return state.debugStages[rid];
   const grown = KANJI_DATA.filter(k => k.r === rid && (state.mastered.includes(k.id) || state.legacyFamiliar.includes(k.id))).length;
   return grown >= 15 ? 2 : grown >= 5 ? 1 : 0;
 }
@@ -4176,6 +4519,7 @@ function getSpiritBondLevel(rid) {
   return Math.min(5, Math.floor(((state.spiritBond && state.spiritBond[rid]) || 0) / 2));
 }
 function getSpiritStats(rid) {
+  if (!isSpiritUnlocked(rid)) return { val: 0, desc: '해당 맵 보스 클리어 후 동행할 수 있어요.' };
   const stg = getSpiritStage(rid);
   const bond = getSpiritBondLevel(rid);
   if (rid === 0) {
@@ -4203,25 +4547,7 @@ function getSpiritStats(rid) {
   return { val: sec, desc: `전투 한자 제한 시간 +${sec}초` };
 }
 function expToNext(lv) { return 80 + (lv - 1) * 45; }
-function renderDebugControls() {
-  const showDev = !['battle','cooking','royal'].includes(currentTab);
-  const enabled = state.debugUnlockAll;
-  const button = document.getElementById('btn-debug-unlock');
-  const desc = document.getElementById('debug-state-description');
-  button.hidden = !showDev;
-  desc.hidden = !showDev;
-  document.getElementById('save-transfer').hidden = enabled;
-  document.getElementById('btn-reset-open').hidden = enabled || !['title','map','lobby'].includes(currentTab);
-  button.setAttribute('aria-pressed', String(enabled));
-  button.querySelector('strong').textContent = enabled ? 'ON' : 'OFF';
-  desc.textContent = enabled
-    ? '골드 무제한 · 전체 콘텐츠 개방. 주방에서 정령 단계를 선택하세요. 끄거나 새로고침하면 원래 기록으로 돌아갑니다.'
-    : '켜면 원래 기록을 보존한 채 모든 콘텐츠를 체험할 수 있어요.';
-  document.getElementById('btn-debug-ending').hidden = !showDev || !enabled;
-}
-
 function isStageUnlocked(rid, sIdx) {
-  if (state.debugUnlockAll) return true;
   const lin = rid * 4 + sIdx;
   if (lin === 0) return true;
   const p = lin - 1;
@@ -4229,6 +4555,13 @@ function isStageUnlocked(rid, sIdx) {
 }
 function isRegionUnlocked(rid) { return isStageUnlocked(rid, 0); }
 function isCourseCompleted(rid) { return state.clearedStages.includes(`${rid}-3`); }
+function isSpiritUnlocked(rid) { return rid === 0 || isCourseCompleted(rid); }
+function battleSpiritId() { return isSpiritUnlocked(state.activeSpirit) ? state.activeSpirit : null; }
+function ensureActiveSpirit() {
+  if (isSpiritUnlocked(state.activeSpirit)) return;
+  const unlocked = REGIONS.find(region => isSpiritUnlocked(region.id));
+  if (unlocked) state.activeSpirit = unlocked.id;
+}
 function getBanquetReadyCount() {
   return REGIONS.filter(region => isCourseCompleted(region.id) && getPreparedRecipe(region.id)).length;
 }
@@ -4237,7 +4570,7 @@ function getResumableBanquet() {
   const saved = state.royalCheckpoint;
   if (!saved) return null;
   const ready = getBanquetReadyCount() === REGIONS.length;
-  if (saved.practice) return !ready && state.debugUnlockAll ? saved : null;
+  if (saved.practice) return null;
   return ready ? saved : null;
 }
 
@@ -4583,7 +4916,7 @@ function moveMapChef(rid, animate = true) {
   if (animate) { av.classList.remove('is-walking'); void av.offsetWidth; av.classList.add('is-walking'); }
 }
 function renderMap() {
-  renderDebugControls();
+  ensureActiveSpirit();
   if (!isRegionUnlocked(state.selectedRegion)) {
     const unlockedRegions = REGIONS.filter(region => isRegionUnlocked(region.id));
     state.selectedRegion = unlockedRegions[unlockedRegions.length - 1].id;
@@ -4592,10 +4925,14 @@ function renderMap() {
   }
   const pinsEl = document.getElementById('map-pins');
   const spirit = document.getElementById('map-spirit');
-  const companion = SPIRIT_SHEETS[state.activeSpirit] || SPIRIT_SHEETS[0];
-  spirit.classList.toggle('evolved',getSpiritStage(state.activeSpirit)>0);
-  spirit.style.setProperty('--spirit-sprite', `url("${spiritSprite(state.activeSpirit)}")`);
-  spirit.style.setProperty('--spirit-period', `${companion.period}s`);
+  const mapSpiritId = battleSpiritId();
+  spirit.hidden = mapSpiritId == null;
+  if (mapSpiritId != null) {
+    const companion = SPIRIT_SHEETS[mapSpiritId] || SPIRIT_SHEETS[0];
+    spirit.classList.toggle('evolved', getSpiritStage(mapSpiritId) > 0);
+    spirit.style.setProperty('--spirit-sprite', `url("${spiritSprite(mapSpiritId)}")`);
+    spirit.style.setProperty('--spirit-period', `${companion.period}s`);
+  }
   moveMapChef(state.selectedRegion, false);
   const frontierId = REGIONS.find(r => isRegionUnlocked(r.id) && !isCourseCompleted(r.id))?.id ?? -1;
   const questBtn = document.getElementById('map-quest-ribbon');
@@ -4693,7 +5030,7 @@ function renderRegionDetail() {
     launchNext.innerHTML = `<span>${next.code} · ${next.title}</span><small>${label}</small>`;
     launchNext.onclick = () => { AudioSFX.click(); openStudyScreen(reg.id, next.idx); };
   } else launchNext.onclick = null;
-  const preparedRecipe = getPreparedRecipe(reg.id, true);
+  const preparedRecipe = getPreparedRecipe(reg.id);
   detailEl.innerHTML = `
     <div id="map-stage-list" class="space-y-2">
       ${stages.map(st => {
@@ -4808,18 +5145,20 @@ function openStudyScreen(regionId, stageIdx) {
       <span class="text-[10px] font-bold text-[#e0bc7f]">${kanji.lvl}</span>
       <span lang="ja" class="study-glyph font-jp font-black text-[#fbf7ef]">${kanji.k}</span>
       <span class="study-meaning font-semibold">${kanji.m}</span>${kanaLine(kanji)}
-    </button><button type="button" class="study-speak" data-speak="${index}" aria-label="${kanji.k} 대표 단어 발음 듣기"><i data-lucide="volume-2" aria-hidden="true"></i></button></div>`).join('');
-  const playWord = index => {
-    if (!speakJP(exampleWordFor(kanjiList[index]).reading)) showToast('설정에서 발음 음량과 음소거를 확인해 주세요.');
-  };
-  cardsEl.querySelectorAll('[data-speak]').forEach(button => button.onclick = () => playWord(Number(button.dataset.speak)));
+    </button><button type="button" class="study-speak" data-study-speak="${index}" aria-label="${kanji.k} 자세히 보기 · 발음" title="자세히 · 발음"><i data-lucide="volume-2" aria-hidden="true"></i></button></div>`).join('');
   cardsEl.scrollTop = 0;
   cardsEl.querySelectorAll('[data-study-kanji]').forEach(button => button.addEventListener('click', () => {
     AudioSFX.click();
     const index = Number(button.dataset.studyKanji);
-    playWord(index);
     openKanjiModal(kanjiList[index], button);
   }));
+  cardsEl.querySelectorAll('[data-study-speak]').forEach(button => button.addEventListener('click', event => {
+    event.stopPropagation();
+    AudioSFX.click();
+    const index = Number(button.dataset.studySpeak);
+    openKanjiModal(kanjiList[index], button);
+  }));
+  refreshIcons();
   switchView('study');
 }
 
@@ -5098,10 +5437,12 @@ const SideScroller = (() => {
 
   function preloadTasks(rid) {
     const backdrop = REGION_BACKDROPS[rid];
-    const tasks = [() => battleCompanion(state.activeSpirit).image, () => {
+    const tasks = [() => {
       if (!backdrop.image.src) backdrop.image.src = backdrop.src;
       return backdrop.image;
     }];
+    const spiritId = battleSpiritId();
+    if (spiritId != null) tasks.unshift(() => battleCompanion(spiritId).image);
     const enemyKeys = [...REGION_MOB_POOLS[rid].map(enemy => enemy.spriteKey), REGION_BOSS_KEYS[rid]];
     for (const key of enemyKeys) {
       const entry = customSprites[key];
@@ -5314,7 +5655,8 @@ const SideScroller = (() => {
       y: 116 + (dash.toY - 116) * reach - 23 * Math.max(0, reach), phase: p < .18 ? 0 : p < .57 ? 1 : 2 };
   }
   function drawSpirit() {
-    const id = state.activeSpirit;
+    const id = battle?.spiritId;
+    if (id == null) return;
     const region = REGIONS[id] || REGIONS[0];
     const { image, period, single } = battleCompanion(id);
     const progress = reducedMotion.matches ? 0 : (animT % period) / period;
@@ -5443,16 +5785,26 @@ const SideScroller = (() => {
   }
   function fireHitImpact(slotIdx, dmgText, isCrit, hitAll, isUltimate = false, kind = 'slash') {
     const targets = hitAll ? enemies.filter(e => !e.dead) : (enemies[slotIdx] ? [enemies[slotIdx]] : []);
-    shakeT = isUltimate ? 0.36 : (isCrit ? 0.24 : 0.14);
+    shakeT = isUltimate ? 0.52 : (isCrit ? 0.24 : 0.14);
     triggerHitStop(
-      kind === 'just' ? .05 : isUltimate ? .15 : (isCrit ? .105 : .065),
-      isUltimate ? 1.5 : (isCrit ? 1.15 : 0.8)
+      kind === 'just' ? .05 : isUltimate ? .22 : (isCrit ? .105 : .065),
+      isUltimate ? 2.1 : (isCrit ? 1.15 : 0.8)
     );
     targets.forEach((en, index) => {
-      en.flash = isUltimate ? 0.42 : 0.28;
+      en.flash = isUltimate ? 0.58 : 0.28;
       if (!reducedMotion.matches) {
-        en.knockbackX = isUltimate ? 28 : (isCrit ? 22 : 14);
-        en.squashT = isUltimate ? 0.34 : 0.24;
+        en.knockbackX = isUltimate ? 38 : (isCrit ? 22 : 14);
+        en.squashT = isUltimate ? 0.48 : 0.24;
+      }
+      if (isUltimate && !reducedMotion.matches) {
+        for (let i = 0; i < 24; i++) {
+          particles.push({
+            x: en.x + (Math.random() - 0.5) * 40, y: en.baseY - 42,
+            vx: (Math.random() - 0.5) * 200, vy: -60 - Math.random() * 120,
+            life: 0.55 + Math.random() * 0.35, maxLife: 0.9,
+            color: Math.random() < 0.45 ? '#ff6a1a' : '#fde047', size: 4 + Math.random() * 2
+          });
+        }
       }
       if (en.spriteKey === 'scarecrow') {
         en.wobbleT = isUltimate ? 0.85 : (isCrit ? 0.65 : 0.48);
@@ -5794,7 +6146,7 @@ const SideScroller = (() => {
     // Dramatic backdrop dimming during Flame Dragon Ultimate
     if (mode === 'ultimate' && !reducedMotion.matches) {
       const uProg = Math.min(1, heroActionT / ULT_DUR);
-      const dimAlpha = uProg < 0.15 ? (uProg / 0.15) * 0.22 : uProg < 0.82 ? 0.22 : ((1 - uProg) / 0.18) * 0.22;
+      const dimAlpha = uProg < 0.15 ? (uProg / 0.15) * 0.38 : uProg < 0.82 ? 0.38 : ((1 - uProg) / 0.18) * 0.38;
       ctx.fillStyle = `rgba(18, 8, 4, ${dimAlpha.toFixed(3)})`;
       ctx.fillRect(0, 0, VW, VH);
       drawUltimateCharge();
@@ -6041,9 +6393,11 @@ const SideScroller = (() => {
 
   window.addEventListener('resize', resize);
   return { init, stop, preloadTasks,
-    coreTasks: () => [chefIdleImg, runImage, chefAtkImg, chefUltImg, mobsImg, bossImg, dragonArt,
-      motionFx, attackSlash, guardStrip, battleCompanion(state.activeSpirit).image]
-      .map(image => () => image),
+    coreTasks: () => {
+      const spiritTasks = battleSpiritId() != null ? [battleCompanion(battleSpiritId()).image] : [];
+      return [chefIdleImg, runImage, chefAtkImg, chefUltImg, mobsImg, bossImg, dragonArt,
+        motionFx, attackSlash, guardStrip, ...spiritTasks].map(image => () => image);
+    },
     setTarget, startTravel, heroActionBusy, triggerHeroAttack, triggerHeroUltimate, triggerEnemyAttack, triggerEnemyDefeat, showLoot, setBossWarning, saySpirit, triggerSpiritFollowUp, awakenArt };
 })();
 
@@ -6059,16 +6413,40 @@ function playBossCutin(bossName, cb) {
   if (band) { band.style.animation = 'none'; void band.offsetWidth; band.style.animation = ''; }
   GameClock.delay(() => { el.classList.add('hidden'); BGMPlayer.duck(false); if (cb) cb(); }, 900);
 }
+function showSkillReadyCutin() {
+  const el = document.getElementById('cutin-skill-ready');
+  if (!el || Michelin.reduce.matches || currentTab !== 'battle') return;
+  if (el.parentNode !== document.body) document.body.appendChild(el);
+  el.classList.remove('hidden');
+  for (const node of el.querySelectorAll('.skill-ready-backdrop, .skill-ready-panel, .skill-ready-seal')) {
+    node.style.animation = 'none';
+    void node.offsetWidth;
+    node.style.animation = '';
+  }
+  refreshIcons();
+  BGMPlayer.duck(true, 900);
+  GameClock.cancel(showSkillReadyCutin._t);
+  showSkillReadyCutin._t = GameClock.delay(() => {
+    el.classList.add('hidden');
+    BGMPlayer.duck(false);
+  }, 2400);
+}
+
 function playUltimateCutin(cb) {
   const el = document.getElementById('cutin-ultimate');
   AudioSFX.ultimate();
   if (!el || Michelin.reduce.matches) { cb?.(); return; }
-  BGMPlayer.duck(true, 610);
+  BGMPlayer.duck(true, 1200);
   el.classList.remove('hidden');
+  document.getElementById('battle-arena')?.classList.add('ult-cutin-active');
   const band = el.querySelector('.cutin-band');
   if (band) { band.style.animation = 'none'; void band.offsetWidth; band.style.animation = ''; }
   cb?.();
-  GameClock.delay(() => { el.classList.add('hidden'); BGMPlayer.duck(false); }, 340);
+  GameClock.delay(() => {
+    el.classList.add('hidden');
+    document.getElementById('battle-arena')?.classList.remove('ult-cutin-active');
+    BGMPlayer.duck(false);
+  }, 720);
 }
 
 function showEncounterBanner(text, dur = 800) {
@@ -6240,7 +6618,7 @@ function saveRoyalCheckpoint() {
 function startRoyalTasting({ restart = false } = {}) {
   const completed = getBanquetReadyCount();
   const preview = completed < REGIONS.length;
-  if (preview && !state.debugUnlockAll) return;
+  if (preview) return;
   const saved = !restart && getResumableBanquet();
   const outdated = saved && saved.kanjiContentVersion !== KANJI_CONTENT_VERSION;
   royalTasting = saved ? structuredClone(saved) : { recallSession: newRecallSession(), startedAt: Date.now(),
@@ -6643,7 +7021,7 @@ function pickDistractors(kanji, count = 3) {
 }
 
 function startDinnerRush({ weekly = false, order = false } = {}) {
-  if (!state.seenEnding && !state.debugUnlockAll) return;
+  if (!state.seenEnding) return;
   if (state.seenEnding && state.rushCheckpoint) {
     resumeStage(state.rushCheckpoint);
     return;
@@ -6719,7 +7097,7 @@ function startBattle() {
   if (!activeStage) return;
   const reg = REGIONS[activeStage.regionId];
   const ingredientHunt = ['combat', 'boss'].includes(activeStage.stageMode);
-  const preparedMeal = ingredientHunt && activeStage.isBoss ? getPreparedRecipe(reg.id, true) : null;
+  const preparedMeal = ingredientHunt && activeStage.isBoss ? getPreparedRecipe(reg.id) : null;
   const pendingMealBonuses = recipeBonuses(preparedMeal);
   const mealBonuses = {};
   const garnish = ingredientHunt && !activeStage.isTrial ? Michelin.useGarnish(mealBonuses) : null;
@@ -6767,6 +7145,11 @@ function startBattle() {
     }
   }
 
+  const campaignBattle = ingredientHunt && !activeStage.isPractice && !activeStage.isSRS &&
+    !activeStage.isDinnerRush && !activeStage.isTrial;
+  const carriedSp = campaignBattle ? Math.min(100, state.ultSpCarry || 0) : 0;
+  if (campaignBattle) state.ultSpCarry = 0;
+
   battle = {
     queue: (activeStage.isSRS || activeStage.week != null) ? [...activeStage.kanjiList] : shuffleArray(activeStage.kanjiList), encounters, encIdx: 0, qIdx: 0, lastKanjiId: null, seenIds: [], stageWrongIds: [],
     reviewEligible: activeStage.isSRS ? freshnessEligible(activeStage.kanjiList.map(({ id }) => id)) : [],
@@ -6774,11 +7157,12 @@ function startBattle() {
     playerMaxHp: baseMaxHp, playerHp: baseMaxHp, recallSession: newRecallSession(),
     enemies: encounters[0].enemies.map((e, i) => ({ ...e, slot: i })),
     targetIdx: 0,
-    startedAt: Date.now(), garnish, ingredientHunt, preparedMeal, mealBonuses, pendingMealBonuses, mealState: preparedMeal ? 'ready' : null, mealSynergy: null, royalGuardReady: false, blessingAtk: 0, blessingShown: false, styleScore: 0, styleRank: 'C', qAskedAt: 0, lootWave: -1, ingredientDrops: [], bossDecision: false, bossCounter: 0, poisonTurns: 0, mori: state.activeSpirit === 1,
-    sp: mealBonuses.sp || 0, combo: 0, maxCombo: 0, correctCount: 0, wrongCount: 0,
+    startedAt: Date.now(), garnish, ingredientHunt, preparedMeal, mealBonuses, pendingMealBonuses, mealState: preparedMeal ? 'ready' : null, mealSynergy: null, royalGuardReady: false, blessingAtk: 0, blessingShown: false, styleScore: 0, styleRank: 'C', qAskedAt: 0, lootWave: -1, ingredientDrops: [], bossDecision: false, bossCounter: 0, poisonTurns: 0,
+    spiritId: battleSpiritId(), mori: battleSpiritId() === 1,
+    sp: Math.min(100, (mealBonuses.sp || 0) + carriedSp), combo: 0, maxCombo: 0, correctCount: 0, wrongCount: 0,
     shieldReady: hasEquip('shield'), usedSupplies: new Set(), nextHitReduction: 0, nextCorrectBonus: 0,
     locked: true, traveling: true, currentQ: null,
-    timeLimit: 12 + (hasEquip('time') ? 4 + getEquipLevel('time') * 1.5 : 0) + (state.activeSpirit === 5 ? getSpiritStats(5).val : 0) + (mealBonuses.time || 0), timeLeft: 12, qFrozen: false, qFiftyUsed: false, waveFirstHit: true, dinnerWave: activeStage.isDinnerRush ? 1 : 0
+    timeLimit: 12 + (hasEquip('time') ? 4 + getEquipLevel('time') * 1.5 : 0) + (battleSpiritId() === 5 ? getSpiritStats(5).val : 0) + (mealBonuses.time || 0), timeLeft: 12, qFrozen: false, qFiftyUsed: false, waveFirstHit: true, dinnerWave: activeStage.isDinnerRush ? 1 : 0
   };
   saveBattleCheckpoint('travel');
   openBattleArena();
@@ -6984,11 +7368,7 @@ function updateBattleUI() {
   suppliesBtn.setAttribute('aria-label', `전투 가방 · 아이템 ${bagCount}개`);
   suppliesBtn.disabled = disabled;
   suppliesBtn.classList.toggle('supply-armed', !!(battle.nextHitReduction || battle.nextCorrectBonus));
-  const hintButton = document.getElementById('btn-show-hint');
-  hintButton.disabled = disabled || !battle.currentQ || battle.qHintUsed;
-  hintButton.dataset.hintReady = String(hasEquip('hint') && !hintButton.disabled);
-  hintButton.title = '힌트를 열면 이번 정답은 숙련도에 반영되지 않아요.';
-  document.getElementById('btn-battle-tts').disabled = disabled || !battle.currentQ || battle.currentQ.mode === 3;
+  document.getElementById('btn-battle-tts').disabled = disabled || !battle.currentQ || !ttsLineForQuestion(battle.currentQ);
   const ultimate = document.getElementById('btn-ultimate');
   const charge = Math.min(100, battle.sp);
   ultimate.hidden = !!activeStage.isSRS;
@@ -6997,6 +7377,7 @@ function updateBattleUI() {
   if (ready && !battle.skillReadyPlayed) {
     battle.skillReadyPlayed = true;
     AudioSFX.skillReady();
+    showSkillReadyCutin();
   }
   ultimate.disabled = !ready;
   ultimate.dataset.ready = String(ready);
@@ -7015,7 +7396,9 @@ function kanaLine(kanji) {
   return `<span class="kana-line" lang="ja">${word === kanji.k ? '' : '<b>' + word + '</b>'}<em>${readingKey(reading)}</em></span>`;
 }
 function exampleWordFor(kanji) {
-  const [, word, reading, meaning] = /^(\S+)\s+\(([^/]+)\/([^)]+)\)/.exec(kanji.ex);
+  const match = /^(\S+)\s+\(([^/]+)\/([^)]+)\)/.exec(kanji?.ex || '');
+  if (!match) return { word: kanji?.k || '', reading: '', meaning: kanji?.m || '' };
+  const [, word, reading, meaning] = match;
   return { word, reading: reading.trim(), meaning: meaning.trim() };
 }
 
@@ -7053,7 +7436,7 @@ function makeReadingQuestion(kanji, word, reading, sentence = '', meaning = '') 
   return {
     kanji, mainText: sentence ? sentence.replace(word, `【${word}】`) : `【${word}】`,
     subText: meaning || '괄호 속 단어의 읽기를 고르세요.',
-    ttsText: sentence || word, answerExplanation: `${word}（${correct}）`,
+    ttsText: sentence || word, answerReading: correct, answerExplanation: `${word}（${correct}）`,
     choices: labels.map(label => ({ label, sub: '', correct: label === correct, isJP: true }))
   };
 }
@@ -7133,8 +7516,21 @@ function buildCombatQuestion(kanji) {
       choices: wordOptions.map((word, index) => ({ label: word, correct: options[index].id === kanji.id, isBigKanji: [...word].length === 1 }))
     };
   }
-  if (mode === 0) return { mode: 0, modeLabel: '뜻 맞히기', kanji, mainText: kanji.k, subText: `${kanji.lvl} · ${REGIONS[kanji.r].radical}`, ttsText: kanji.ex.split(' ')[0], choices: options.map(o => ({ label: o.m, correct: o.id === kanji.id })) };
-  return { mode: 1, modeLabel: '한자 베기', kanji, mainText: kanji.m, subText: `${kanji.lvl} · 뜻에 맞는 한자`, ttsText: kanji.ex.split(' ')[0], choices: options.map(o => ({ label: o.k, correct: o.id === kanji.id, isBigKanji: true })) };
+  if (mode === 0) return { mode: 0, modeLabel: '뜻 맞히기', kanji, mainText: kanji.k, subText: `${kanji.lvl} · ${REGIONS[kanji.r].radical}`, ttsText: kanji.k, choices: options.map(o => ({ label: o.m, correct: o.id === kanji.id })) };
+  return { mode: 1, modeLabel: '한자 베기', kanji, mainText: kanji.m, subText: `${kanji.lvl} · 뜻에 맞는 한자`, ttsText: kanji.k, choices: options.map(o => ({ label: o.k, correct: o.id === kanji.id, isBigKanji: true })) };
+}
+
+function resetBattleQuestionTimer() {
+  if (!battle?.currentQ || activeStage?.isPractice) return;
+  const bossAlive = battle.enemies.find(enemy => enemy.hp > 0 && enemy.isBoss);
+  const tactic = bossAlive && BOSS_TACTICS[bossAlive.tactic];
+  const qBonusTime = (battle.currentQ.mode === 3 || battle.currentQ.mode === 4) ? 4 : 0;
+  const quickPenalty = getLivingEnemies().some(enemy => enemy.role === 'quick') ? 2 : 0;
+  const hastePenalty = getLivingEnemies().some(enemy => enemy.intent?.type === 'haste') ? 2 : 0;
+  const sealPenalty = bossAlive?.charging ? tactic.timePenalty || 0 : 0;
+  const order = activeStage.specialOrder && specialOrder(battle.dinnerWave);
+  battle.curTimeLimit = Math.max(5, (state.relaxedTimer && !activeStage.isTrial && !activeStage.isDinnerRush ? 6 : 0) + battle.timeLimit + qBonusTime - quickPenalty - hastePenalty - sealPenalty - (order?.time || 0));
+  battle.timeLeft = battle.curTimeLimit;
 }
 
 function loadNextCombatQuestion() {
@@ -7204,15 +7600,9 @@ function loadNextCombatQuestion() {
     bossAlive.charging = !(bossAlive.groggyUntil >= battle.qIdx) && sinceFirst >= 0 && sinceFirst % interval === 0;
     if (bossAlive.charging) AudioSFX.encounter();
   }
-  const qBonusTime = (battle.currentQ.mode === 3 || battle.currentQ.mode === 4) ? 4 : 0;
   rollMobIntents();
   if (getLivingEnemies().length === 0) { loadNextCombatQuestion(); return; }
-  const quickPenalty = getLivingEnemies().some(enemy => enemy.role === 'quick') ? 2 : 0;
-  const hastePenalty = getLivingEnemies().some(enemy => enemy.intent?.type === 'haste') ? 2 : 0;
-  const sealPenalty = bossAlive?.charging ? tactic.timePenalty || 0 : 0;
-  const order = activeStage.specialOrder && specialOrder(battle.dinnerWave);
-  battle.curTimeLimit = Math.max(5, (state.relaxedTimer && !activeStage.isTrial && !activeStage.isDinnerRush ? 6 : 0) + battle.timeLimit + qBonusTime - quickPenalty - hastePenalty - sealPenalty - (order?.time || 0));
-  battle.timeLeft = battle.curTimeLimit;
+  resetBattleQuestionTimer();
   const bossCharging = !!bossAlive?.charging;
   SideScroller.setBossWarning(bossCharging);
   if (bossCharging) {
@@ -7503,12 +7893,12 @@ function handleCombatChoice(idx, btnEl) {
       if (hasEquip('atk')) dmg = Math.round(dmg * (1.25 + getEquipLevel('atk') * 0.10));
       if (battle.blessingAtk) dmg = Math.round(dmg * (1 + battle.blessingAtk));
       if (isJustSlash) dmg = Math.round(dmg * 1.25);
-      if (state.activeSpirit === 0 && (k.r === 0 || battle.waveFirstHit)) {
+      if (battle.spiritId === 0 && (k.r === 0 || battle.waveFirstHit)) {
         dmg = Math.round(dmg * (1 + getSpiritStats(0).val));
         if (battle.waveFirstHit) SideScroller.saySpirit('첫 물결은 제가 맡을게요!');
       }
       battle.waveFirstHit = false;
-      if (state.activeSpirit === 2 && battle.combo >= 2) dmg = Math.round(dmg * (1 + getSpiritStats(2).val));
+      if (battle.spiritId === 2 && battle.combo >= 2) dmg = Math.round(dmg * (1 + getSpiritStats(2).val));
       if (isFever) dmg = Math.round(dmg * 1.35);
       if (battle.mealBonuses.attack) dmg = Math.round(dmg * (1 + battle.mealBonuses.attack));
       if (battle.mealSynergy?.effect === 'burn') dmg += 12;
@@ -7524,7 +7914,7 @@ function handleCombatChoice(idx, btnEl) {
         dmg = Math.round(dmg * (1 + battle.nextCorrectBonus));
         battle.nextCorrectBonus = 0;
       }
-      const isCrit = Math.random() < (0.15 + (RoyalService.equipped('knife') ? .08 : 0) + (state.activeSpirit === 4 ? getSpiritStats(4).val : 0) + getEquipLevel('hint') * 0.05);
+      const isCrit = Math.random() < (0.15 + (RoyalService.equipped('knife') ? .08 : 0) + (battle.spiritId === 4 ? getSpiritStats(4).val : 0) + getEquipLevel('hint') * 0.05);
       if (isCrit) {
         dmg = Math.round(dmg * 1.5);
         if (battle.mealSynergy?.effect === 'vamp') { battle.playerHp = Math.min(battle.playerMaxHp, battle.playerHp + 8); }
@@ -7554,7 +7944,7 @@ function handleCombatChoice(idx, btnEl) {
       } else {
         isCrit ? AudioSFX.crit() : AudioSFX.hit(battle.combo);
       }
-      const spGain = (activeStage && activeStage.isPractice ? 50 : (state.activeSpirit === 3 ? getSpiritStats(3).val : 34)) + (isFever ? 10 : 0) + (isJustSlash ? 8 : 0);
+      const spGain = (activeStage && activeStage.isPractice ? 50 : (battle.spiritId === 3 ? getSpiritStats(3).val : 34)) + (isFever ? 10 : 0) + (isJustSlash ? 8 : 0);
       addStyleScore(12 + (isJustSlash ? 22 : 0) + (isCrit ? 8 : 0) + (customLbl === 'BREAK' ? 28 : 0));
       battle.sp = Math.min(100, battle.sp + spGain);
       if (radicalBreak) {
@@ -7586,8 +7976,8 @@ function handleCombatChoice(idx, btnEl) {
         critical: isCrit || !!customLbl, kind: hitKind };
     }, () => {
       const followTgt = session.combo > 0 && session.combo % 3 === 0 ? getLivingEnemies()[0] : null;
-      if (followTgt && !activeStage.isSRS) {
-        const sid = state.activeSpirit;
+      if (followTgt && !activeStage.isSRS && session.spiritId != null) {
+        const sid = session.spiritId;
         const coopMult = session.mealSynergy?.effect === 'coop' ? 1.4 : 1;
         const coopDmg = Math.round((20 + getSpiritStage(sid) * 8 + getSpiritBondLevel(sid) * 3) * coopMult);
         SideScroller.saySpirit(RoyalService.voice('follow'));
@@ -7829,14 +8219,11 @@ function startCookingPhase() {
 
 function openCookingStation() {
   const reg = REGIONS[activeStage.regionId];
-  if (!state.debugUnlockAll) {
-    cooking.selectedIngredients = (cooking.selectedIngredients || []).filter(key => state.pantry[key]);
-    if (cooking.testIngredients) {
-      cooking.recipe = COURSE_RECIPES[reg.id][0];
-      cooking.testIngredients = false;
-      saveCookingCheckpoint();
-      showToast('디버그 재료를 쓰던 요리를 기본 조리로 이어가요.');
-    }
+  cooking.selectedIngredients = (cooking.selectedIngredients || []).filter(key => state.pantry[key]);
+  if (cooking.testIngredients) {
+    cooking.recipe = COURSE_RECIPES[reg.id][0];
+    cooking.testIngredients = false;
+    saveCookingCheckpoint();
   }
   document.getElementById('cook-dish-title').textContent = cooking.recipe?.name || `${reg.dish} 조리`;
   document.getElementById('cook-course-tag').textContent = reg.course;
@@ -7896,7 +8283,6 @@ function renderCourseRecipe(focusKey) {
   const recent = state.recentIngredients[region.id] || [];
   panel.innerHTML = `
     <h3 class="font-serif-kr text-lg font-bold text-[#fbf7ef]">코스 요리 재료 고르기</h3>
-    ${state.debugUnlockAll ? '<p class="recipe-test-note">디버그 모드 · 모든 재료 조합으로 시험 조리할 수 있어요.</p>' : ''}
     ${cooking.fresh ? '<p class="review-reason">신선도 회복 적용 · 조리의 적정 구간이 넓어졌어요.</p>' : ''}
     <p class="text-xs text-[#c7bfb2]">재료 두 종류를 골라 ${region.bossName}전 요리를 만드세요. ${region.id === 0 ? '육수 풀기와 불 조절' : '이 코스의 세 가지 조리 동작'}에 따라 보너스가 70~130%로 달라집니다.</p>
     <div class="grid grid-cols-2 gap-2">
@@ -7904,10 +8290,10 @@ function renderCourseRecipe(focusKey) {
         const ingredient = INGREDIENTS[key];
         return `
         <button type="button" data-cook-ingredient="${key}" aria-pressed="${bowl.includes(key)}"
-          ${state.pantry[key] || state.debugUnlockAll ? '' : 'disabled'} class="lux-card cook-ingredient-button rounded-lg px-2.5 py-2 text-left min-w-0 disabled:opacity-60">
+          ${state.pantry[key] ? '' : 'disabled'} class="lux-card cook-ingredient-button rounded-lg px-2.5 py-2 text-left min-w-0 disabled:opacity-60">
           <img class="ingredient-icon" src="${ingredientArt(key)}" alt="">
           <span>
-            <strong class="block text-xs text-[#fbf7ef]">${ingredient.name} <span class="text-[#ebd09c]">${state.debugUnlockAll && !state.pantry[key] ? '· 시험용' : `×${state.pantry[key] || 0}`}</span></strong>
+            <strong class="block text-xs text-[#fbf7ef]">${ingredient.name} <span class="text-[#ebd09c]">×${state.pantry[key] || 0}</span></strong>
             <span class="block text-[11px] text-[#c7bfb2]">${ingredient.effect}</span>
             ${state.pantry[key] && recent.includes(key) ? '<small class="ingredient-recent">전투에서 획득</small>' : ''}
           </span>
@@ -7939,7 +8325,7 @@ function renderCourseRecipe(focusKey) {
   const choose = selected => {
     AudioSFX.click();
     cooking.recipe = selected;
-    cooking.testIngredients = state.debugUnlockAll && selected.ingredients.some(key => !state.pantry[key]);
+    cooking.testIngredients = false;
     document.getElementById('cook-dish-title').textContent = selected.name;
     loadNextCookingStep();
   };
@@ -8570,7 +8956,7 @@ function loadNextCookingStep() {
   const feedback = document.getElementById('cook-feedback');
   feedback.textContent = '';
   delete feedback.dataset.result;
-  document.getElementById('btn-cook-tts').disabled = !!question.answerReading;
+  document.getElementById('btn-cook-tts').disabled = !ttsLineForQuestion(question);
 
   choices.innerHTML = cooking.currentQ.choices.map((ch, idx) => `
     <button type="button" data-cook-choice="${idx}" ${ch.isBigKanji ? 'data-big-kanji' : ''} class="quiz-option rounded-lg text-left flex items-center font-jp font-semibold">
@@ -8931,7 +9317,7 @@ function setupBrushCanvas() {
     document.getElementById('modal-brush').classList.add('hidden');
     resetBrushMetrics();
     battle.sp = 0;
-    const ultDmg = 95 + state.level * 8;
+    const ultDmg = (95 + state.level * 8) * 2;
     const session = battle;
     updateBattleUI();
     playUltimateCutin(() => {
@@ -9033,7 +9419,7 @@ function finishStage(victory) {
   const reviewCredit = isReview && victory ? battle.reviewCorrect.length : 0;
   let goldGain = isTrial ? 0 : isRush ? (isRushPreview ? 0 : Math.round((rushWaves + (activeStage.specialOrder ? Math.max(0, rushWaves - 2) * .5 : 0)) * 35 * mult)) : isReview ? 15 * reviewCredit
     : isTestingRecipe ? 0 : isPrac ? 10 : (victory ? Math.round((activeStage.isBoss ? 120 : 75) * mult) : 15);
-  const dailyBonus = victory && !isPrac && !isTrial && !isRush && !isReview && !isCookingStage && !state.debugUnlockAll
+  const dailyBonus = victory && !isPrac && !isTrial && !isRush && !isReview && !isCookingStage
     ? KitchenJournal.dailyReward(activeStage.regionId, battle?.maxCombo, goldGain) : 0;
   goldGain += dailyBonus;
   const expGain = isTrial ? 0 : isRush ? (isRushPreview ? 0 : Math.round(rushWaves * 25 * mult)) : isReview ? 11 * reviewCredit
@@ -9049,19 +9435,14 @@ function finishStage(victory) {
     cooking.locked = true;
     CourseKitchen.stop();
     const id = activeStage.regionId;
-    if (isTestingRecipe) {
-      state.debugPreparedRecipes[id] = { id: recipe.id, grade: recipe.grade, garnishes: recipe.garnishes };
-    } else {
-      recipe.ingredients.forEach(key => { if (state.pantry[key] > 1) state.pantry[key]--; else delete state.pantry[key]; });
-      state.preparedRecipes[id] = recipe.id;
-      state.recipeGarnishes[id] = recipe.garnishes;
-      state.nextGarnish = recipe.garnishes;
-      state.recipeGrades[id] = recipe.grade;
-      const foundSyn = findHiddenSynergy(id, recipe.ingredients);
-      if (foundSyn && !state.discoveredSynergies.includes(foundSyn.id)) state.discoveredSynergies.push(foundSyn.id);
-      delete state.debugPreparedRecipes[id];
-      if (cooking.fresh) delete state.freshness[id];
-    }
+    recipe.ingredients.forEach(key => { if (state.pantry[key] > 1) state.pantry[key]--; else delete state.pantry[key]; });
+    state.preparedRecipes[id] = recipe.id;
+    state.recipeGarnishes[id] = recipe.garnishes;
+    state.nextGarnish = recipe.garnishes;
+    state.recipeGrades[id] = recipe.grade;
+    const foundSyn = findHiddenSynergy(id, recipe.ingredients);
+    if (foundSyn && !state.discoveredSynergies.includes(foundSyn.id)) state.discoveredSynergies.push(foundSyn.id);
+    if (cooking.fresh) delete state.freshness[id];
   }
 
   let leveledUp = false;
@@ -9079,7 +9460,11 @@ function finishStage(victory) {
     if (nextLin < 24) {
       nextStageCoords = { rid: Math.floor(nextLin / 4), sIdx: nextLin % 4 };
       if (wasNew) unlockedNextText = ` ${nextStageCoords.rid + 1}-${nextStageCoords.sIdx + 1} 스테이지를 해금했어요.`;
-      if (activeStage.stageIdx === 3) state.selectedRegion = nextStageCoords.rid;
+      if (activeStage.stageIdx === 3) {
+        if (wasNew && activeStage.regionId > 0) unlockedNextText += ` ${REGIONS[activeStage.regionId].spirit.name} 수셰프 동행 해금!`;
+        state.selectedRegion = nextStageCoords.rid;
+        ensureActiveSpirit();
+      }
     }
   }
   if (victory && !isTestingRecipe && !isRushPreview && !isTrial) {
@@ -9088,8 +9473,10 @@ function finishStage(victory) {
     if (activeStage.isBoss) state.stats.bossKills = (state.stats.bossKills || 0) + 1;
   }
   const world = state.worldKitchen;
-  const regularClear = victory && !state.debugUnlockAll && !isPrac && !isReview &&
-    !isRush && !isTrial && !isTestingRecipe;
+  const campaignStage = !isPrac && !isReview && !isRush && !isTrial && !isTestingRecipe && !isCookingStage;
+  const regularClear = victory && campaignStage;
+  if (victory && regularClear && battle) state.ultSpCarry = Math.min(100, battle.sp);
+  else if (!victory && campaignStage) state.ultSpCarry = 0;
   const regionId = activeStage.regionId;
   const completedDish = regularClear && (activeStage.isBoss || recipe) &&
     isCourseCompleted(regionId) && getPreparedRecipe(regionId);
@@ -9300,22 +9687,22 @@ function openCourseArchive() {
   const archive = document.getElementById('course-archive');
   const list = document.getElementById('course-archive-grid');
   if (archive.open) return;
-  const menu = menuForTasting(state.debugUnlockAll);
+  const menu = menuForTasting();
   list.innerHTML = REGIONS.map(region => {
     const complete = state.clearedStages.includes(`${region.id}-3`);
     const plate = plateFromMenu(region, menu[region.id]);
-    const locked = !complete && !state.debugUnlockAll;
+    const locked = !complete;
     return `<li><button type="button" data-course-episode="${region.id}" ${locked ? 'disabled' : ''}>
       <span class="archive-cover">
         <img src="${locked ? `assets/img/cooking/locked-course-${region.id}.webp` : plate.art}" alt="" class="course-sprite" width="480" height="320">
         ${locked ? '<span class="cover-lock" aria-hidden="true"><i data-lucide="lock-keyhole"></i></span><b class="archive-lock">잠김</b>' : ''}
       </span>
       <span><small>${region.course}</small><strong>${plate.name}</strong>
-      <small>${complete ? '요리 카드 · 이야기 다시 보기' : state.debugUnlockAll ? '디버그 미리보기' : '보스를 격파하면 열려요'}</small></span>
+      <small>${complete ? '요리 카드 · 이야기 다시 보기' : '보스를 격파하면 열려요'}</small></span>
     </button></li>`;
   }).join('');
   refreshIcons();
-  document.getElementById('archive-ending-replays').classList.toggle('hidden', !state.seenEnding && !state.debugUnlockAll);
+  document.getElementById('archive-ending-replays').classList.toggle('hidden', !state.seenEnding);
   list.querySelectorAll('[data-course-episode]:enabled').forEach(button => {
     button.onclick = () => {
       const id = Number(button.dataset.courseEpisode);
@@ -9332,7 +9719,7 @@ function openCourseArchive() {
 }
 
 function replayEndingChapter(chapter) {
-  if (!state.seenEnding && !state.debugUnlockAll) return;
+  if (!state.seenEnding) return;
   document.getElementById('course-archive').close();
   const royal = chapter === 'royal';
   openComic(0, ENDING_CUTS.slice(royal ? 1 : 5, royal ? 5 : undefined), {
@@ -9444,33 +9831,32 @@ function showEndingMenu(preview = false) {
 // ==================== 10. SPIRITS, SHOP, DEX ====================
 function renderSpiritsAndShop() {
   const sGrid = document.getElementById('spirits-grid');
+  ensureActiveSpirit();
   sGrid.innerHTML = REGIONS.map(reg => {
+    const unlocked = isSpiritUnlocked(reg.id);
     const mastered = getRegionMasteredCount(reg.id), stg = getSpiritStage(reg.id), active = state.activeSpirit === reg.id;
     const bondLv = getSpiritBondLevel(reg.id);
     const bondPts = (state.spiritBond && state.spiritBond[reg.id]) || 0;
     const liveStats = getSpiritStats(reg.id);
     return `
-      <div class="spirit-card lux-card p-3 rounded-lg flex flex-col justify-between gap-2.5 ${active ? '!border-[#d4af6e]' : ''}">
+      <div class="spirit-card lux-card p-3 rounded-lg flex flex-col justify-between gap-2.5 ${active ? '!border-[#d4af6e]' : ''} ${unlocked ? '' : 'opacity-75'}">
         <div class="flex items-start gap-2.5">
           <div class="spirit-tile border" style="background:${reg.color}18; border-color:${reg.color}55; --spirit-period:${1.9 + reg.id * .17}s">
-            <img class="spirit-art" loading="eager" decoding="async" width="52" height="52" src="${spiritArt(reg.id)}" alt="${reg.spirit.name}" />
+            <img class="spirit-art" loading="eager" decoding="async" width="52" height="52" src="${spiritArt(reg.id)}" alt="${reg.spirit.name}" style="${unlocked ? '' : 'filter:grayscale(.85) opacity:.55'}" />
           </div>
           <div class="min-w-0 flex-1">
             <div class="tool-entry-heading">
-              <strong class="tool-entry-name">${reg.spirit.stages[stg]}</strong>
-              <span class="tool-entry-badge font-extrabold px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-400/40 text-amber-200 shrink-0">친밀 Lv.${bondLv}</span>
+              <strong class="tool-entry-name">${unlocked ? reg.spirit.stages[stg] : reg.spirit.name}</strong>
+              ${unlocked ? `<span class="tool-entry-badge font-extrabold px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-400/40 text-amber-200 shrink-0">친밀 Lv.${bondLv}</span>` : ''}
             </div>
-            <div class="tool-entry-meta tabular-nums">${mastered}/20 숙련 · 진화 ${stg + 1}단계</div>
-            <div class="spirit-bond-bar" title="식자재 창고에서 재료를 먹여 친밀도를 올릴 수 있어요 (${bondPts}/10)">
+            <div class="tool-entry-meta tabular-nums">${unlocked ? `${mastered}/20 숙련 · 진화 ${stg + 1}단계` : `맵 ${reg.id + 1} 보스 클리어 후 해금`}</div>
+            ${unlocked ? `<div class="spirit-bond-bar" title="식자재 창고에서 재료를 먹여 친밀도를 올릴 수 있어요 (${bondPts}/10)">
               <div class="spirit-bond-fill" style="width:${Math.min(100, bondPts * 10)}%"></div>
             </div>
-            <p class="tool-entry-description mt-1.5">${liveStats.desc}</p>
+            <p class="tool-entry-description mt-1.5">${liveStats.desc}</p>` : `<p class="tool-entry-description mt-1.5 text-[#c5b6a9]">${reg.course}를 완주하면 ${reg.spirit.name}와 동행할 수 있어요.</p>`}
           </div>
         </div>
-        ${state.debugUnlockAll ? `<div class="debug-evolution" role="group" aria-label="${reg.spirit.name} 진화 단계">
-          ${[0,1,2].map(n=>`<button type="button" data-spirit-id="${reg.id}" data-rank="${n}" aria-pressed="${n===stg}">${n+1}단계</button>`).join('')}
-        </div>` : ''}
-        <button data-equip-spirit="${reg.id}" class="w-full py-1.5 rounded-md text-[11px] font-semibold transition ${active ? 'bg-[#d4af6e]/20 text-[#ebd09c] border border-[#d4af6e]/40' : 'btn-ghost'}">${active ? '동행 중' : '수셰프 선택'}</button>
+        <button data-equip-spirit="${reg.id}" ${unlocked ? '' : 'disabled'} class="w-full py-1.5 rounded-md text-[11px] font-semibold transition ${!unlocked ? 'btn-ghost opacity-60' : active ? 'bg-[#d4af6e]/20 text-[#ebd09c] border border-[#d4af6e]/40' : 'btn-ghost'}">${!unlocked ? '잠김' : active ? '동행 중' : '수셰프 선택'}</button>
       </div>`;
   }).join('');
 
@@ -9530,17 +9916,20 @@ function renderSpiritsAndShop() {
       }));
     }
   }
-  sGrid.querySelectorAll('[data-spirit-id]').forEach(btn=>btn.onclick=()=>{
-    if(!state.debugUnlockAll)return;
-    const id=Number(btn.dataset.spiritId), rank=Number(btn.dataset.rank);
-    const old=getSpiritStage(id);
-    state.debugStages[id]=rank;
-    state.evolvedSpirits[id]=Math.min(old,rank);
+  sGrid.querySelectorAll('[data-equip-spirit]').forEach(btn => btn.addEventListener('click', () => {
+    const rid = Number(btn.dataset.equipSpirit);
+    if (!isSpiritUnlocked(rid)) {
+      AudioSFX.hurt();
+      showToast(`맵 ${rid + 1} 보스를 이기면 ${REGIONS[rid].spirit.name}와 동행할 수 있어요.`);
+      return;
+    }
+    AudioSFX.click();
+    state.activeSpirit = rid;
+    saveState();
     renderSpiritsAndShop();
-    sGrid.querySelector('[data-spirit-id="'+id+'"][data-rank="'+rank+'"]').focus({preventScroll:true});
-    if(rank>old)Michelin.evolution();
-  });
-  sGrid.querySelectorAll('[data-equip-spirit]').forEach(btn => btn.addEventListener('click', () => { AudioSFX.click(); state.activeSpirit = Number(btn.dataset.equipSpirit); saveState(); renderSpiritsAndShop(); showToast(`${REGIONS[state.activeSpirit].spirit.name} 수셰프와 동행합니다.`); }));
+    renderMap();
+    showToast(`${REGIONS[state.activeSpirit].spirit.name} 수셰프와 동행합니다.`);
+  }));
 
   const titlePill = document.getElementById('chef-title-pill');
   if (titlePill) titlePill.textContent = `칭호: ${getChefTitle()}`;
@@ -9825,7 +10214,21 @@ function openKanjiModal(kanji, trigger) {
       <p lang="ja" class="kanji-reading-line font-jp">${example.word}（${example.reading}）</p>
       <p>${example.m}</p>
     </div>`).join('');
-  document.getElementById('btn-mk-tts').onclick = () => speakJP(word.word);
+  const kunBtn = document.getElementById('btn-mk-tts-kun');
+  const onBtn = document.getElementById('btn-mk-tts-on');
+  const wordBtn = document.getElementById('btn-mk-tts-word');
+  const kunLine = kanjiKunTts(kanji);
+  const onLine = kanjiOnTts(kanji);
+  const wordLine = kanjiWordTts(kanji);
+  kunBtn.disabled = !kunLine;
+  kunBtn.hidden = memoOnly || !kunLine;
+  onBtn.disabled = !onLine;
+  onBtn.hidden = memoOnly || !onLine;
+  wordBtn.disabled = !wordLine;
+  wordBtn.hidden = memoOnly || !wordLine;
+  kunBtn.onclick = () => playKanjiTts(kunLine);
+  onBtn.onclick = () => playKanjiTts(onLine);
+  wordBtn.onclick = () => playKanjiTts(wordLine);
   kanjiDialogTrigger = trigger;
   const review = document.getElementById('modal-srs-preview');
   kanjiCoveredElements = review.classList.contains('hidden')
@@ -9880,8 +10283,8 @@ function initAudioSettings() {
     const { effects, music, voice, muted } = state.audio;
     AudioSFX.setVolume(muted ? 0 : effects / 100);
     BGMPlayer.setVolume(muted ? 0 : music / 100);
-    if (muted || !voice) window.speechSynthesis?.cancel();
-    voicePreview.disabled = muted || !voice || !window.speechSynthesis;
+    if (muted || !voice) getSpeechSynth()?.cancel();
+    voicePreview.disabled = muted || !voice || !getSpeechSynth();
   }
 
   function syncControls() {
@@ -9902,7 +10305,6 @@ function initAudioSettings() {
     const canReset = ['title', 'lobby', 'map'].includes(currentTab);
     document.getElementById('settings-game-controls').hidden = duringStage;
     document.getElementById('btn-reset-open').hidden = !canReset;
-    renderDebugControls();
     if (!dialog.open) dialog.showModal();
   }));
   for (const { channel, slider, output } of controls) {
@@ -9918,7 +10320,12 @@ function initAudioSettings() {
     applyVolumes();
     saveState();
   });
-  voicePreview.addEventListener('click', () => speakJP('こんにちは'));
+  voicePreview.addEventListener('click', () => {
+    refreshJapaneseVoice();
+    void speakJP('こんにちは').then(ok => {
+      if (!ok) showToast('발음을 재생하지 못했어요. Wi‑Fi·데이터와 음소거·발음 음량을 확인해 주세요.');
+    });
+  });
 }
 
 function imageTasks(urls) {
@@ -10078,25 +10485,18 @@ window.addEventListener('DOMContentLoaded', () => {
     challengeBoard.close();
     startBossTrial(regionId);
   };
-  document.getElementById('btn-debug-ending').addEventListener('click', () => {
-    if (state.debugUnlockAll) {
-      document.getElementById('audio-settings').close();
-      openEndingComic(true);
-    }
-  });
   document.getElementById('btn-royal-map').addEventListener('click', () => { AudioSFX.click(); switchView('lobby'); });
   document.getElementById('btn-royal-next').addEventListener('click', advanceRoyalTasting);
   document.getElementById('btn-royal-tts').addEventListener('click', () => {
-    if (royalTasting?.answered) speakJP(royalTasting.questions[royalTasting.index]?.ttsText);
+    if (royalTasting?.answered) {
+      const q = royalTasting.questions[royalTasting.index];
+      void speakJP(ttsLineForQuestion(q)).then(ok => {
+        if (!ok) showToast('발음을 재생하지 못했어요. 인터넷 연결과 음소거·발음 음량을 확인해 주세요.');
+      });
+    }
   });
   document.getElementById('btn-royal-retry').addEventListener('click', () => startRoyalTasting({ restart: true }));
-  document.getElementById('btn-royal-ending').addEventListener('click', () => openEndingComic(state.debugUnlockAll && royalTasting?.preview === true));
-  document.getElementById('btn-debug-unlock').addEventListener('click', () => {
-    if (['battle', 'cooking', 'royal'].includes(currentTab)) return;
-    AudioSFX.click();
-    toggleDebugSession();
-    document.getElementById('audio-settings').dispatchEvent(new Event('sync-settings'));
-  });
+  document.getElementById('btn-royal-ending').addEventListener('click', () => openEndingComic(false));
   document.getElementById('btn-study-back').addEventListener('click', () => { AudioSFX.click(); switchView('map'); });
   document.getElementById('btn-start-practice').addEventListener('click', () => { if (!activeStage) return; AudioSFX.click(); startPracticeStage(activeStage.regionId, activeStage.stageIdx); });
   document.getElementById('btn-start-battle').addEventListener('click', () => {
@@ -10112,29 +10512,19 @@ window.addEventListener('DOMContentLoaded', () => {
     switchView('lobby');
   });
   document.getElementById('btn-battle-tts').addEventListener('click', () => {
-    if (!battle?.currentQ || battle.locked || !speakJP(battle.currentQ.ttsText)) return;
-    if (battle.currentQ.mode === 4) {
-      battle.qAudioUsed = true;
-      persistOpenQuestion();
-      showToast('발음 도움 · 이번 답은 숙련 판정에서 제외돼요.');
-    }
+    if (!battle?.currentQ || battle.locked) return;
+    void speakJP(ttsLineForQuestion(battle.currentQ)).then(ok => {
+      if (!ok) {
+        showToast('발음을 재생하지 못했어요. 인터넷 연결과 음소거·발음 음량을 확인해 주세요.');
+        return;
+      }
+      if (battle.currentQ.mode === 4) {
+        battle.qAudioUsed = true;
+        persistOpenQuestion();
+        showToast('발음 도움 · 이번 답은 숙련 판정에서 제외돼요.');
+      }
+    });
   });
-  document.getElementById('btn-show-hint').addEventListener('click', () => { if (battle?.currentQ && !battle.locked) {
-    AudioSFX.click();
-    if (battle.qHintUsed) return;
-    battle.qHintUsed = true;
-    if (hasEquip('hint') && !activeStage.isPractice && !battle.qFrozen) {
-      const limit = battle.curTimeLimit || battle.timeLimit;
-      battle.timeLeft = Math.min(limit, battle.timeLeft + 2);
-      startQuestionTimer();
-    }
-    persistOpenQuestion();
-    const hint = document.getElementById('battle-hint-line');
-    hint.textContent = getBattleHint(battle.currentQ);
-    const text = document.getElementById('battle-question-text');
-    text.scrollTop = text.scrollHeight;
-    updateBattleUI();
-  } });
   document.getElementById('btn-ultimate').addEventListener('click', openUltimateModal);
   document.getElementById('btn-item-potion').addEventListener('click', () => useBattleItem('potion'));
   document.getElementById('btn-item-fifty').addEventListener('click', () => useBattleItem('fifty'));
@@ -10190,12 +10580,18 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btn-cook-tts').addEventListener('click', () => {
     const question = cooking?.currentQ;
-    if (!question || !speakJP(question.ttsText)) return;
-    if (!cooking.pendingAction && !question.revealed && ['reading', 'sent_reading'].includes(question.mode)) {
-      question.audioUsed = true;
-      saveCookingCheckpoint();
-      showToast('발음 도움 · 이번 답은 숙련 판정에서 제외돼요.');
-    }
+    if (!question) return;
+    void speakJP(ttsLineForQuestion(question)).then(ok => {
+      if (!ok) {
+        showToast('발음을 재생하지 못했어요. 인터넷 연결과 음소거·발음 음량을 확인해 주세요.');
+        return;
+      }
+      if (!cooking.pendingAction && !question.revealed && ['reading', 'sent_reading'].includes(question.mode)) {
+        question.audioUsed = true;
+        saveCookingCheckpoint();
+        showToast('발음 도움 · 이번 답은 숙련 판정에서 제외돼요.');
+      }
+    });
   });
 
   document.getElementById('btn-review-next').addEventListener('click', () => {
@@ -10204,7 +10600,11 @@ window.addEventListener('DOMContentLoaded', () => {
     renderQuickReview();
   });
   document.getElementById('btn-review-tts').addEventListener('click', () => {
-    if (quickReview) speakJP(quickReview.questions[quickReview.index]?.ttsText);
+    if (!quickReview) return;
+    const q = quickReview.questions[quickReview.index];
+    void speakJP(ttsLineForQuestion(q)).then(ok => {
+      if (!ok) showToast('발음을 재생하지 못했어요. 인터넷 연결과 음소거·발음 음량을 확인해 주세요.');
+    });
   });
   document.getElementById('review-quick').addEventListener('close', event => {
     if (event.currentTarget.open) return;
@@ -10232,7 +10632,6 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('btn-reset-cancel').addEventListener('click', () => document.getElementById('modal-reset').classList.add('hidden'));
   document.getElementById('btn-reset-confirm').addEventListener('click', () => {
-    unreadableSave = false;
     state = { ...JSON.parse(JSON.stringify(DEFAULT_STATE)), audio: state.audio }; saveState();
     document.getElementById('modal-reset').classList.add('hidden'); switchView('lobby'); showToast('진행도가 초기화되었습니다.');
   });
